@@ -1,33 +1,10 @@
-<div class="header">
-      <img src="https://capsule-render.vercel.app/api?type=transparent&fontColor=F5C0CA&text=xweoze's%20GitHub%20&height=150&fontSize=60&descAlignY=75&descAlign=60" alt="xweoze's GitHub">
-    </div>
-<p align="center"><a href="https://xweoze.github.io/">공부 기록과 개인 개발 글 읽기 →</a></p>
-<div align= "center">
-    <h2 style="border-bottom: 1px solid #d8dee4; color: #282d33;"> 🧑‍💻 Contact me 🧑‍💻 </h2>
-    <div align= "center"> <a href=https://essay7345.tistory.com
-> <img src="https://img.shields.io/badge/Tistory-000000?style=for-the-badge&logo=Tistory&logoColor=white&link=https://essay7345.tistory.com
-"> </a>
-         <a href=h9gyvssyps@privaterelay.appleid.com> <img src="https://img.shields.io/badge/Notion-000000?style=for-the-badge&logo=Notion&logoColor=white&link=h9gyvssyps@privaterelay.appleid.com"> </a>
-         <a href=https://www.instagram.com/xweoze> <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=Instagram&logoColor=white&link=https://www.instagram.com/xweoze"> </a>
-         <a href=mailto:ww3777772@naver.com> <img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=Gmail&logoColor=white&link=mailto:ww3777772@naver.com"> </a>
-          </div><br>
-    <div align= "center">  </div> 
-    <h2 align="center">📧 Email 📧</h2>
-<p align="center">
-  <Strong> ww3777772@naver.com </Strong>
-</p><br>
-<div align= "center">
-    <h2 style="border-bottom: 1px solid #d8dee4; color: #282d33;"> ✨ Tech Stack ✨ </h2>
-      <img src="https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=Swift&logoColor=white">
-    <div style="margin: 0 auto; text-align: center;" align= "center"> <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=Python&logoColor=white">
-          <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=C&logoColor=white">
-          <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=Git&logoColor=white">
-          <img src="https://img.shields.io/badge/Github-181717?style=for-the-badge&logo=Github&logoColor=white">
-          </div>
-    </div><br>
-<div align= "center">
-    <h2 style="border-bottom: 1px solid #d8dee4; color: #282d33;"> 📋 Stat 📋 </h2>
-    
+### Swift·Python·C를 공부하며 개인 개발 작업을 기록하는 지훈입니다.
 
+[xweoze의 개발 기록 ↗](https://xweoze.github.io/)
 
-<br>
+<!-- stats:start -->
+<p><img src="assets/contributions.svg" width="100%" alt="최근 1년 기여 추이 · 2025.11.27 – 2026.11.26 · 기여 31건. 2025년 11월 0건, 2025년 12월 0건, 2026년 1월 3건, 2026년 2월 0건, 2026년 3월 6건, 2026년 4월 0건, 2026년 5월 2건, 2026년 6월 12건, 2026년 7월 0건, 2026년 8월 0건, 2026년 9월 0건, 2026년 10월 2건, 2026년 11월 6건"></p>
+<p><img src="assets/activity.svg" width="49%" alt="활동 통계 · 최근 1년 12일 기여, 하루 최다 6건. 공개 저장소 8개."> <img src="assets/languages.svg" width="49%" alt="주요 언어 비중 · 공개 저장소 수 기준. Python 2/4개, C++ 1/4개, Shell 1/4개. 주 언어 지정 4개(fork 1개 포함) · 미지정 4개 제외"></p>
+<!-- stats:end -->
+
+[Tistory](https://essay7345.tistory.com/) · [Instagram](https://www.instagram.com/xweoze/) · [이메일](mailto:ww3777772@naver.com)

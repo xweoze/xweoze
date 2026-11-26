@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="475" height="205" viewBox="0 0 475 205" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">활동 통계</title>
+  <desc id="desc">활동 통계 · 최근 1년 12일 기여, 하루 최다 6건. 공개 저장소 8개.</desc>
+  <defs>
+    <radialGradient id="light" cx="0.91" cy="-0.12" r="0.87">
+      <stop stop-color="#4C3032"/><stop offset="0.48" stop-color="#211D2C"/><stop offset="1" stop-color="#101426"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#FFB52E" stop-opacity=".42"/><stop offset="1" stop-color="#F36A24" stop-opacity=".045"/>
+    </linearGradient>
+  </defs>
+  <rect x=".75" y=".75" width="473.5" height="203.5" rx="14" fill="url(#light)" stroke="#454050" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
+  <text x="25" y="40" fill="#F5E6CE" font-size="23" font-weight="700" text-anchor="start">활동 통계</text>
+  <text x="25" y="98" fill="#FFB52E" font-size="32" font-weight="700" text-anchor="start">12일</text>
+  <text x="25" y="130" fill="#F5E6CE" font-size="17" font-weight="400" text-anchor="start">기여한 날</text>
+  <path d="M161 66 V133" stroke="#782B35" stroke-opacity=".8"/>
+  <text x="175" y="98" fill="#FFB52E" font-size="32" font-weight="700" text-anchor="start">6건</text>
+  <text x="175" y="130" fill="#F5E6CE" font-size="17" font-weight="400" text-anchor="start">하루 최다 기여</text>
+  <path d="M311 66 V133" stroke="#782B35" stroke-opacity=".8"/>
+  <text x="325" y="98" fill="#FFB52E" font-size="32" font-weight="700" text-anchor="start">8개</text>
+  <text x="325" y="130" fill="#F5E6CE" font-size="17" font-weight="400" text-anchor="start">공개 저장소</text>
+  <text x="25" y="181" fill="#BDB6B7" font-size="15" font-weight="400" text-anchor="start">기여는 최근 1년, 저장소는 기준일 현재</text>
+  </g>
+</svg>

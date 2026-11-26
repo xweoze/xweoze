@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">최근 1년 기여 추이</title>
+  <desc id="desc">최근 1년 기여 추이 · 2025.11.27 – 2026.11.26 · 기여 31건. 2025년 11월 0건, 2025년 12월 0건, 2026년 1월 3건, 2026년 2월 0건, 2026년 3월 6건, 2026년 4월 0건, 2026년 5월 2건, 2026년 6월 12건, 2026년 7월 0건, 2026년 8월 0건, 2026년 9월 0건, 2026년 10월 2건, 2026년 11월 6건</desc>
+  <defs>
+    <radialGradient id="light" cx="0.91" cy="-0.12" r="0.87">
+      <stop stop-color="#4C3032"/><stop offset="0.48" stop-color="#211D2C"/><stop offset="1" stop-color="#101426"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#FFB52E" stop-opacity=".42"/><stop offset="1" stop-color="#F36A24" stop-opacity=".045"/>
+    </linearGradient>
+  </defs>
+  <rect x=".75" y=".75" width="958.5" height="248.5" rx="14" fill="url(#light)" stroke="#454050" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
+  <text x="30" y="41" fill="#F5E6CE" font-size="24" font-weight="700" text-anchor="start">최근 1년 기여 추이</text>
+  <text x="31" y="67" fill="#BDB6B7" font-size="15" font-weight="400" text-anchor="start">2025.11.27 – 2026.11.26   ·   월별 합계</text>
+  <text x="930" y="41" fill="#FFB52E" font-size="29" font-weight="700" text-anchor="end">31건</text>
+  <text x="930" y="66" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="end">기간 내 총 기여</text>
+  <path d="M62 202 H914" stroke="#49404B" stroke-opacity=".76" stroke-dasharray="3 5"/>
+  <text x="44" y="207" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="end">0</text>
+  <path d="M62 167.667 H914" stroke="#49404B" stroke-opacity=".76" stroke-dasharray="3 5"/>
+  <text x="44" y="172.667" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="end">4</text>
+  <path d="M62 133.333 H914" stroke="#49404B" stroke-opacity=".76" stroke-dasharray="3 5"/>
+  <text x="44" y="138.333" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="end">8</text>
+  <path d="M62 99 H914" stroke="#49404B" stroke-opacity=".76" stroke-dasharray="3 5"/>
+  <text x="44" y="104" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="end">12</text>
+  <text x="62" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">25.11</text>
+  <text x="133" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">12월</text>
+  <text x="204" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">26.01</text>
+  <text x="275" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">2월</text>
+  <text x="346" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">3월</text>
+  <text x="417" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">4월</text>
+  <text x="488" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">5월</text>
+  <text x="559" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">6월</text>
+  <text x="630" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">7월</text>
+  <text x="701" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">8월</text>
+  <text x="772" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">9월</text>
+  <text x="843" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">10월</text>
+  <text x="914" y="228" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="middle">26.11</text>
+  <path d="M62 202 L133 202 L204 176.25 L275 202 L346 150.5 L417 202 L488 184.833 L559 99 L630 202 L701 202 L772 202 L843 184.833 L914 150.5 L914 202 H62 Z" fill="url(#area)"/>
+  <path d="M62 202 L133 202 L204 176.25 L275 202 L346 150.5 L417 202 L488 184.833 L559 99 L630 202 L701 202 L772 202 L843 184.833 L914 150.5" fill="none" stroke="#FFB52E" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="204" cy="176.25" r="4.5" stroke="#FFB52E" stroke-width="2" fill="#101426"/>
+  <circle cx="346" cy="150.5" r="4.5" stroke="#FFB52E" stroke-width="2" fill="#101426"/>
+  <circle cx="488" cy="184.833" r="4.5" stroke="#FFB52E" stroke-width="2" fill="#101426"/>
+  <circle cx="559" cy="99" r="4.5" stroke="#FFB52E" stroke-width="2" fill="#101426"/>
+  <circle cx="843" cy="184.833" r="4.5" stroke="#FFB52E" stroke-width="2" fill="#101426"/>
+  <circle cx="914" cy="150.5" r="4.5" stroke="#FFB52E" stroke-width="2" fill="#101426"/>
+  <text x="559" y="88" fill="#FFB52E" font-size="14" font-weight="700" text-anchor="middle">12건</text>
+  </g>
+</svg>

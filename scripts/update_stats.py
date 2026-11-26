@@ -98,7 +98,7 @@ def card(width, height, title, description, elements):
   <desc id="desc">{escape(description)}</desc>
   <defs>
     <radialGradient id="light" cx="0.91" cy="-0.12" r="0.87">
-      <stop stop-color="#4C3032"/><stop offset="0.48" stop-color="#211D2C"/><stop offset="1" stop-color="{INK}"/>
+      <stop stop-color="#60442D"/><stop offset="0.48" stop-color="#211D2C"/><stop offset="1" stop-color="{INK}"/>
     </radialGradient>
     <linearGradient id="area" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="{AMBER}" stop-opacity=".42"/><stop offset="1" stop-color="{ORANGE}" stop-opacity=".045"/>

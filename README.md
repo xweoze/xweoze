@@ -1,4 +1,4 @@
-### Swift·Python·C를 공부하며 개인 개발 작업을 기록하는 지훈입니다.
+### Swift·Python·C를 공부하며 Git과 GitHub로 개인 개발 과정을 기록하는 지훈입니다.
 
 [xweoze의 개발 기록 ↗](https://xweoze.github.io/)
 

@@ -3,7 +3,7 @@
   <desc id="desc">활동 통계 · 최근 1년 12일 기여, 하루 최다 6건. 공개 저장소 8개.</desc>
   <defs>
     <radialGradient id="light" cx="0.91" cy="-0.12" r="0.87">
-      <stop stop-color="#4C3032"/><stop offset="0.48" stop-color="#211D2C"/><stop offset="1" stop-color="#101426"/>
+      <stop stop-color="#60442D"/><stop offset="0.48" stop-color="#211D2C"/><stop offset="1" stop-color="#101426"/>
     </radialGradient>
     <linearGradient id="area" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#FFB52E" stop-opacity=".42"/><stop offset="1" stop-color="#F36A24" stop-opacity=".045"/>

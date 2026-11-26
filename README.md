@@ -1,6 +1,7 @@
 <div class="header">
       <img src="https://capsule-render.vercel.app/api?type=transparent&fontColor=F5C0CA&text=xweoze's%20GitHub%20&height=150&fontSize=60&descAlignY=75&descAlign=60" alt="xweoze's GitHub">
     </div>
+<p align="center"><a href="https://xweoze.github.io/">공부 기록과 개인 개발 글 읽기 →</a></p>
 <div align= "center">
     <h2 style="border-bottom: 1px solid #d8dee4; color: #282d33;"> 🧑‍💻 Contact me 🧑‍💻 </h2>
     <div align= "center"> <a href=https://essay7345.tistory.com

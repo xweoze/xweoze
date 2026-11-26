@@ -1,4 +1,4 @@
-<a href="https://xweoze.github.io/"><img src="assets/afterglow-door.svg" width="42" height="45" align="middle" alt=""> 애프터글로우(Afterglow)에 입장하기</a>
+<a href="https://xweoze.github.io/"><img src="assets/afterglow-door.svg" width="42" height="45" alt="Afterglow Jazz Club 블로그로 이동"></a>
 
 <!-- stats:start -->
 <p><img src="assets/contributions.svg" width="100%" alt="최근 1년 기여 추이 · 2025.11.27 – 2026.11.26 · 기여 31건. 2025년 11월 0건, 2025년 12월 0건, 2026년 1월 3건, 2026년 2월 0건, 2026년 3월 6건, 2026년 4월 0건, 2026년 5월 2건, 2026년 6월 12건, 2026년 7월 0건, 2026년 8월 0건, 2026년 9월 0건, 2026년 10월 2건, 2026년 11월 6건"></p>

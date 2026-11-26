@@ -2,28 +2,28 @@
   <title id="title">주요 언어 비중 · 공개 저장소 수 기준</title>
   <desc id="desc">주요 언어 비중 · 공개 저장소 수 기준. Python 2/4개, C++ 1/4개, Shell 1/4개. 주 언어 지정 4개(fork 1개 포함) · 미지정 4개 제외</desc>
   <defs>
-    <radialGradient id="light" cx="0.91" cy="-0.12" r="0.87">
-      <stop stop-color="#60442D"/><stop offset="0.48" stop-color="#211D2C"/><stop offset="1" stop-color="#101426"/>
+    <radialGradient id="light" cx="0.89" cy="-0.15" r="0.98">
+      <stop stop-color="#892C26"/><stop offset=".25" stop-color="#6B2324"/><stop offset=".56" stop-color="#391720"/><stop offset="1" stop-color="#140E14"/>
     </radialGradient>
     <linearGradient id="area" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#FFB52E" stop-opacity=".42"/><stop offset="1" stop-color="#F36A24" stop-opacity=".045"/>
+      <stop stop-color="#FFD23E" stop-opacity=".50"/><stop offset=".55" stop-color="#FA5728" stop-opacity=".27"/><stop offset="1" stop-color="#892C26" stop-opacity=".10"/>
     </linearGradient>
   </defs>
-  <rect x=".75" y=".75" width="473.5" height="203.5" rx="14" fill="url(#light)" stroke="#454050" stroke-width="1.5"/>
+  <rect x=".75" y=".75" width="473.5" height="203.5" rx="14" fill="url(#light)" stroke="#6A322E" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
-  <text x="25" y="40" fill="#F5E6CE" font-size="22" font-weight="700" text-anchor="start">주요 언어 비중 · 공개 저장소 수 기준</text>
-  <text x="25" y="80" fill="#F5E6CE" font-size="18" font-weight="600" text-anchor="start">Python</text>
-  <rect x="145" y="68" width="165" height="8" rx="4" fill="#3D3643"/>
-  <rect x="145" y="68" width="82.5" height="8" rx="4" fill="#FFB52E"/>
-  <text x="451" y="80" fill="#F5E6CE" font-size="16" font-weight="500" text-anchor="end">50% · 2개</text>
-  <text x="25" y="111" fill="#F5E6CE" font-size="18" font-weight="600" text-anchor="start">C++</text>
-  <rect x="145" y="99" width="165" height="8" rx="4" fill="#3D3643"/>
-  <rect x="145" y="99" width="41.25" height="8" rx="4" fill="#F36A24"/>
-  <text x="451" y="111" fill="#F5E6CE" font-size="16" font-weight="500" text-anchor="end">25% · 1개</text>
-  <text x="25" y="142" fill="#F5E6CE" font-size="18" font-weight="600" text-anchor="start">Shell</text>
-  <rect x="145" y="130" width="165" height="8" rx="4" fill="#3D3643"/>
-  <rect x="145" y="130" width="41.25" height="8" rx="4" fill="#E3BA83"/>
-  <text x="451" y="142" fill="#F5E6CE" font-size="16" font-weight="500" text-anchor="end">25% · 1개</text>
-  <text x="25" y="181" fill="#BDB6B7" font-size="14" font-weight="400" text-anchor="start">주 언어 지정 4개(fork 1개 포함) · 미지정 4개 제외</text>
+  <text x="25" y="40" fill="#F5E7CF" font-size="22" font-weight="700" text-anchor="start">주요 언어 비중 · 공개 저장소 수 기준</text>
+  <text x="25" y="80" fill="#F5E7CF" font-size="18" font-weight="600" text-anchor="start">Python</text>
+  <rect x="145" y="68" width="165" height="8" rx="4" fill="#583030"/>
+  <rect x="145" y="68" width="82.5" height="8" rx="4" fill="#FFD23E"/>
+  <text x="451" y="80" fill="#F5E7CF" font-size="16" font-weight="500" text-anchor="end">50% · 2개</text>
+  <text x="25" y="111" fill="#F5E7CF" font-size="18" font-weight="600" text-anchor="start">C++</text>
+  <rect x="145" y="99" width="165" height="8" rx="4" fill="#583030"/>
+  <rect x="145" y="99" width="41.25" height="8" rx="4" fill="#FA5728"/>
+  <text x="451" y="111" fill="#F5E7CF" font-size="16" font-weight="500" text-anchor="end">25% · 1개</text>
+  <text x="25" y="142" fill="#F5E7CF" font-size="18" font-weight="600" text-anchor="start">Shell</text>
+  <rect x="145" y="130" width="165" height="8" rx="4" fill="#583030"/>
+  <rect x="145" y="130" width="41.25" height="8" rx="4" fill="#E9A68A"/>
+  <text x="451" y="142" fill="#F5E7CF" font-size="16" font-weight="500" text-anchor="end">25% · 1개</text>
+  <text x="25" y="181" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="start">주 언어 지정 4개(fork 1개 포함) · 미지정 4개 제외</text>
   </g>
 </svg>

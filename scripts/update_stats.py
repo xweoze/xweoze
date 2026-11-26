@@ -12,12 +12,12 @@ from urllib.request import Request, urlopen
 USER = 'xweoze'
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
-INK = '#101426'
-CREAM = '#F5E6CE'
-AMBER = '#FFB52E'
-ORANGE = '#F36A24'
-MUTED = '#BDB6B7'
-BORDER = '#454050'
+INK = '#140E14'
+CREAM = '#F5E7CF'
+AMBER = '#FFD23E'
+ORANGE = '#FA5728'
+MUTED = '#DCC8BD'
+BORDER = '#6A322E'
 
 
 def read_url(url, api=False):
@@ -97,11 +97,11 @@ def card(width, height, title, description, elements):
   <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(description)}</desc>
   <defs>
-    <radialGradient id="light" cx="0.91" cy="-0.12" r="0.87">
-      <stop stop-color="#60442D"/><stop offset="0.48" stop-color="#211D2C"/><stop offset="1" stop-color="{INK}"/>
+    <radialGradient id="light" cx="0.89" cy="-0.15" r="0.98">
+      <stop stop-color="#892C26"/><stop offset=".25" stop-color="#6B2324"/><stop offset=".56" stop-color="#391720"/><stop offset="1" stop-color="{INK}"/>
     </radialGradient>
     <linearGradient id="area" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="{AMBER}" stop-opacity=".42"/><stop offset="1" stop-color="{ORANGE}" stop-opacity=".045"/>
+      <stop stop-color="{AMBER}" stop-opacity=".50"/><stop offset=".55" stop-color="{ORANGE}" stop-opacity=".27"/><stop offset="1" stop-color="#892C26" stop-opacity=".10"/>
     </linearGradient>
   </defs>
   <rect x=".75" y=".75" width="{width - 1.5}" height="{height - 1.5}" rx="14" fill="url(#light)" stroke="{BORDER}" stroke-width="1.5"/>
@@ -136,7 +136,7 @@ def contribution_card(days):
     scale = 3 * tick_step
     for n in range(4):
         y = bottom - (bottom - top) * n / 3
-        elements.append(f'<path d="M{left} {y:g} H{right}" stroke="#49404B" stroke-opacity=".76" stroke-dasharray="3 5"/>')
+        elements.append(f'<path d="M{left} {y:g} H{right}" stroke="#75433D" stroke-opacity=".76" stroke-dasharray="3 5"/>')
         elements.append(label(44, y + 5, n * tick_step, 14, MUTED, anchor='end'))
     points = []
     for i, (year, month) in enumerate(months):
@@ -170,7 +170,7 @@ def activity_card(days, repos):
     for i, (n, unit, metric) in enumerate(stats):
         x = 25 + i * 150
         if i:
-            elements.append(f'<path d="M{x - 14} 66 V133" stroke="#782B35" stroke-opacity=".8"/>')
+            elements.append(f'<path d="M{x - 14} 66 V133" stroke="#892C26" stroke-opacity=".8"/>')
         elements.extend([label(x, 98, f'{n:,}{unit}', 32, AMBER, 700),
                          label(x, 130, metric, 17)])
     elements.append(label(25, 181, '기여는 최근 1년, 저장소는 기준일 현재', 15, MUTED))
@@ -194,8 +194,8 @@ def language_card(repos):
         pct = 100 * n / total
         elements.extend([
             label(25, y+5, name, 18, weight=600),
-            f'<rect x="145" y="{y-7}" width="165" height="8" rx="4" fill="#3D3643"/>',
-            f'<rect x="145" y="{y-7}" width="{165*n/total:g}" height="8" rx="4" fill="{[AMBER, ORANGE, "#E3BA83", "#DCA1A4"][i]}"/>',
+            f'<rect x="145" y="{y-7}" width="165" height="8" rx="4" fill="#583030"/>',
+            f'<rect x="145" y="{y-7}" width="{165*n/total:g}" height="8" rx="4" fill="{[AMBER, ORANGE, "#E9A68A", "#F5E7CF"][i]}"/>',
             label(451, y+5, f'{pct:.1f}'.removesuffix('.0') + f'% · {n}개', 16, CREAM, 500, 'end'),
         ])
     if not total:

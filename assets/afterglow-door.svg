@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="60" viewBox="0 0 56 60" role="img" aria-labelledby="title">
+  <title id="title">둥근 벽돌 아치 안으로 이어지는 계단과 호박색 불빛</title>
+  <defs>
+    <linearGradient id="brick" x2=".75" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#c08468"/>
+      <stop offset="1" stop-color="#96614e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="64%" cy="65%" r="42%">
+      <stop stop-color="#925223"/>
+      <stop offset=".37" stop-color="#503626"/>
+      <stop offset="1" stop-color="#201e23"/>
+    </radialGradient>
+  </defs>
+  <!-- The continuous arch keeps its silhouette on either GitHub background. -->
+  <path d="M5.5 54.5v-27a22.5 22.5 0 0 1 45 0v27Z"
+        fill="url(#brick)" stroke="#6a453b" stroke-width="1.5"/>
+  <path d="M19.4 6.8a22.6 22.6 0 0 1 9-1.8l-.2 7.7a15.6 15.6 0 0 0-6.1 1.3Z" fill="#d5a084"/>
+  <path d="M44.2 11.9a22.4 22.4 0 0 1 4.7 7.1l-7.5 3.1a15.4 15.4 0 0 0-3.2-4.8Z" fill="#ac715a"/>
+  <g fill="none" stroke="#69483e" stroke-width="1.15">
+    <path d="m19.4 6.8 3 7.2m5.6-9v8m8.6-6.2-3 7.2m10.3-2.2-5.6 5.6m10.5 1.5-7.3 3"/>
+    <path d="m12.1 11.8 5.6 5.6m-10.5 1.5 7.3 3M5.5 27.5H14m-8.5 9H14m-8.5 9H14m28-18h8.5m-8.5 9h8.5m-8.5 9h8.5"/>
+  </g>
+  <path d="M13.5 54V27.5a14.5 14.5 0 0 1 29 0V54Z" fill="url(#glow)" stroke="#69483e" stroke-width="1.5"/>
+  <path d="m34 28.5 1.6-.8v9.9l-1.6.4Z" fill="#dfa159"/>
+  <path d="m24.5 38 11.5-1 2 2.6-16 1.2Z" fill="#ae7954"/>
+  <path d="m22 40.8 16-1.2v2.6l-16 1.4Z" fill="#4e3630"/>
+  <path d="m22 43.6 16-1.4 2 3-21 1.8Z" fill="#987564"/>
+  <path d="m19 47 21-1.8v3L19 50Z" fill="#483431"/>
+  <path d="m19 50 21-1.8 2.5 3.4-29 2.5Z" fill="#8e7064"/>
+  <path d="m13.5 54.1 29-2.5v3.1l-29 1.1Z" fill="#453432"/>
+  <path d="m4 55 48-1v2.5L4 58Z" fill="#966e59" stroke="#61483e" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="475" height="205" viewBox="0 0 475 205" role="img" aria-labelledby="title desc" lang="ko">
   <title id="title">활동 통계</title>
-  <desc id="desc">활동 통계 · 최근 1년 12일 기여, 하루 최다 6건. 공개 저장소 8개.</desc>
+  <desc id="desc">활동 통계 · 최근 1년 10일 기여, 하루 최다 23건. 공개 저장소 3개.</desc>
   <defs>
     <radialGradient id="light" cx="0.89" cy="-0.15" r="0.98">
       <stop stop-color="#892C26"/><stop offset=".25" stop-color="#6B2324"/><stop offset=".56" stop-color="#391720"/><stop offset="1" stop-color="#140E14"/>
@@ -12,13 +12,13 @@
   <rect x=".75" y=".75" width="473.5" height="203.5" rx="14" fill="url(#light)" stroke="#6A322E" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
   <text x="25" y="40" fill="#F5E7CF" font-size="23" font-weight="700" text-anchor="start">활동 통계</text>
-  <text x="25" y="98" fill="#FFD23E" font-size="32" font-weight="700" text-anchor="start">12일</text>
+  <text x="25" y="98" fill="#FFD23E" font-size="32" font-weight="700" text-anchor="start">10일</text>
   <text x="25" y="130" fill="#F5E7CF" font-size="17" font-weight="400" text-anchor="start">기여한 날</text>
   <path d="M161 66 V133" stroke="#892C26" stroke-opacity=".8"/>
-  <text x="175" y="98" fill="#FFD23E" font-size="32" font-weight="700" text-anchor="start">6건</text>
+  <text x="175" y="98" fill="#FFD23E" font-size="32" font-weight="700" text-anchor="start">23건</text>
   <text x="175" y="130" fill="#F5E7CF" font-size="17" font-weight="400" text-anchor="start">하루 최다 기여</text>
   <path d="M311 66 V133" stroke="#892C26" stroke-opacity=".8"/>
-  <text x="325" y="98" fill="#FFD23E" font-size="32" font-weight="700" text-anchor="start">8개</text>
+  <text x="325" y="98" fill="#FFD23E" font-size="32" font-weight="700" text-anchor="start">3개</text>
   <text x="325" y="130" fill="#F5E7CF" font-size="17" font-weight="400" text-anchor="start">공개 저장소</text>
   <text x="25" y="181" fill="#DCC8BD" font-size="15" font-weight="400" text-anchor="start">기여는 최근 1년, 저장소는 기준일 현재</text>
   </g>

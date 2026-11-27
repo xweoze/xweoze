@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-labelledby="title desc" lang="ko">
   <title id="title">최근 1년 기여 추이</title>
-  <desc id="desc">최근 1년 기여 추이 · 2025.11.27 – 2026.11.26 · 기여 31건. 2025년 11월 0건, 2025년 12월 0건, 2026년 1월 3건, 2026년 2월 0건, 2026년 3월 6건, 2026년 4월 0건, 2026년 5월 2건, 2026년 6월 12건, 2026년 7월 0건, 2026년 8월 0건, 2026년 9월 0건, 2026년 10월 2건, 2026년 11월 6건</desc>
+  <desc id="desc">최근 1년 기여 추이 · 2025.11.28 – 2026.11.27 · 기여 43건. 2025년 11월 0건, 2025년 12월 0건, 2026년 1월 0건, 2026년 2월 0건, 2026년 3월 6건, 2026년 4월 0건, 2026년 5월 2건, 2026년 6월 12건, 2026년 7월 0건, 2026년 8월 0건, 2026년 9월 0건, 2026년 10월 0건, 2026년 11월 23건</desc>
   <defs>
     <radialGradient id="light" cx="0.89" cy="-0.15" r="0.98">
       <stop stop-color="#892C26"/><stop offset=".25" stop-color="#6B2324"/><stop offset=".56" stop-color="#391720"/><stop offset="1" stop-color="#140E14"/>
@@ -12,17 +12,17 @@
   <rect x=".75" y=".75" width="958.5" height="248.5" rx="14" fill="url(#light)" stroke="#6A322E" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
   <text x="30" y="41" fill="#F5E7CF" font-size="24" font-weight="700" text-anchor="start">최근 1년 기여 추이</text>
-  <text x="31" y="67" fill="#DCC8BD" font-size="15" font-weight="400" text-anchor="start">2025.11.27 – 2026.11.26   ·   월별 합계</text>
-  <text x="930" y="41" fill="#FFD23E" font-size="29" font-weight="700" text-anchor="end">31건</text>
+  <text x="31" y="67" fill="#DCC8BD" font-size="15" font-weight="400" text-anchor="start">2025.11.28 – 2026.11.27   ·   월별 합계</text>
+  <text x="930" y="41" fill="#FFD23E" font-size="29" font-weight="700" text-anchor="end">43건</text>
   <text x="930" y="66" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="end">기간 내 총 기여</text>
   <path d="M62 202 H914" stroke="#75433D" stroke-opacity=".76" stroke-dasharray="3 5"/>
   <text x="44" y="207" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="end">0</text>
   <path d="M62 167.667 H914" stroke="#75433D" stroke-opacity=".76" stroke-dasharray="3 5"/>
-  <text x="44" y="172.667" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="end">4</text>
+  <text x="44" y="172.667" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="end">8</text>
   <path d="M62 133.333 H914" stroke="#75433D" stroke-opacity=".76" stroke-dasharray="3 5"/>
-  <text x="44" y="138.333" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="end">8</text>
+  <text x="44" y="138.333" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="end">16</text>
   <path d="M62 99 H914" stroke="#75433D" stroke-opacity=".76" stroke-dasharray="3 5"/>
-  <text x="44" y="104" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="end">12</text>
+  <text x="44" y="104" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="end">24</text>
   <text x="62" y="228" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="middle">25.11</text>
   <text x="133" y="228" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="middle">12월</text>
   <text x="204" y="228" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="middle">26.01</text>
@@ -36,14 +36,12 @@
   <text x="772" y="228" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="middle">9월</text>
   <text x="843" y="228" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="middle">10월</text>
   <text x="914" y="228" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="middle">26.11</text>
-  <path d="M62 202 L133 202 L204 176.25 L275 202 L346 150.5 L417 202 L488 184.833 L559 99 L630 202 L701 202 L772 202 L843 184.833 L914 150.5 L914 202 H62 Z" fill="url(#area)"/>
-  <path d="M62 202 L133 202 L204 176.25 L275 202 L346 150.5 L417 202 L488 184.833 L559 99 L630 202 L701 202 L772 202 L843 184.833 L914 150.5" fill="none" stroke="#FFD23E" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="204" cy="176.25" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
-  <circle cx="346" cy="150.5" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
-  <circle cx="488" cy="184.833" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
-  <circle cx="559" cy="99" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
-  <circle cx="843" cy="184.833" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
-  <circle cx="914" cy="150.5" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
-  <text x="559" y="88" fill="#FFD23E" font-size="14" font-weight="700" text-anchor="middle">12건</text>
+  <path d="M62 202 L133 202 L204 202 L275 202 L346 176.25 L417 202 L488 193.417 L559 150.5 L630 202 L701 202 L772 202 L843 202 L914 103.292 L914 202 H62 Z" fill="url(#area)"/>
+  <path d="M62 202 L133 202 L204 202 L275 202 L346 176.25 L417 202 L488 193.417 L559 150.5 L630 202 L701 202 L772 202 L843 202 L914 103.292" fill="none" stroke="#FFD23E" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="346" cy="176.25" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
+  <circle cx="488" cy="193.417" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
+  <circle cx="559" cy="150.5" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
+  <circle cx="914" cy="103.292" r="4.5" stroke="#FFD23E" stroke-width="2" fill="#140E14"/>
+  <text x="914" y="92.2917" fill="#FFD23E" font-size="14" font-weight="700" text-anchor="middle">23건</text>
   </g>
 </svg>

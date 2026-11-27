@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="475" height="205" viewBox="0 0 475 205" role="img" aria-labelledby="title desc" lang="ko">
   <title id="title">주요 언어 비중 · 공개 저장소 수 기준</title>
-  <desc id="desc">주요 언어 비중 · 공개 저장소 수 기준. Python 2/4개, C++ 1/4개, Shell 1/4개. 주 언어 지정 4개(fork 1개 포함) · 미지정 4개 제외</desc>
+  <desc id="desc">주요 언어 비중 · 공개 저장소 수 기준. Python 2/3개, HTML 1/3개. 주 언어 지정 3개(fork 0개 포함) · 미지정 0개 제외</desc>
   <defs>
     <radialGradient id="light" cx="0.89" cy="-0.15" r="0.98">
       <stop stop-color="#892C26"/><stop offset=".25" stop-color="#6B2324"/><stop offset=".56" stop-color="#391720"/><stop offset="1" stop-color="#140E14"/>
@@ -14,16 +14,12 @@
   <text x="25" y="40" fill="#F5E7CF" font-size="22" font-weight="700" text-anchor="start">주요 언어 비중 · 공개 저장소 수 기준</text>
   <text x="25" y="80" fill="#F5E7CF" font-size="18" font-weight="600" text-anchor="start">Python</text>
   <rect x="145" y="68" width="165" height="8" rx="4" fill="#583030"/>
-  <rect x="145" y="68" width="82.5" height="8" rx="4" fill="#FFD23E"/>
-  <text x="451" y="80" fill="#F5E7CF" font-size="16" font-weight="500" text-anchor="end">50% · 2개</text>
-  <text x="25" y="111" fill="#F5E7CF" font-size="18" font-weight="600" text-anchor="start">C++</text>
+  <rect x="145" y="68" width="110" height="8" rx="4" fill="#FFD23E"/>
+  <text x="451" y="80" fill="#F5E7CF" font-size="16" font-weight="500" text-anchor="end">66.7% · 2개</text>
+  <text x="25" y="111" fill="#F5E7CF" font-size="18" font-weight="600" text-anchor="start">HTML</text>
   <rect x="145" y="99" width="165" height="8" rx="4" fill="#583030"/>
-  <rect x="145" y="99" width="41.25" height="8" rx="4" fill="#FA5728"/>
-  <text x="451" y="111" fill="#F5E7CF" font-size="16" font-weight="500" text-anchor="end">25% · 1개</text>
-  <text x="25" y="142" fill="#F5E7CF" font-size="18" font-weight="600" text-anchor="start">Shell</text>
-  <rect x="145" y="130" width="165" height="8" rx="4" fill="#583030"/>
-  <rect x="145" y="130" width="41.25" height="8" rx="4" fill="#E9A68A"/>
-  <text x="451" y="142" fill="#F5E7CF" font-size="16" font-weight="500" text-anchor="end">25% · 1개</text>
-  <text x="25" y="181" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="start">주 언어 지정 4개(fork 1개 포함) · 미지정 4개 제외</text>
+  <rect x="145" y="99" width="55" height="8" rx="4" fill="#FA5728"/>
+  <text x="451" y="111" fill="#F5E7CF" font-size="16" font-weight="500" text-anchor="end">33.3% · 1개</text>
+  <text x="25" y="181" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="start">주 언어 지정 3개(fork 0개 포함) · 미지정 0개 제외</text>
   </g>
 </svg>

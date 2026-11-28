@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-labelledby="title desc" lang="ko">
   <title id="title">최근 1년 기여 추이</title>
-  <desc id="desc">최근 1년 기여 추이 · 2025.11.28 – 2026.11.27 · 기여 43건. 2025년 11월 0건, 2025년 12월 0건, 2026년 1월 0건, 2026년 2월 0건, 2026년 3월 6건, 2026년 4월 0건, 2026년 5월 2건, 2026년 6월 12건, 2026년 7월 0건, 2026년 8월 0건, 2026년 9월 0건, 2026년 10월 0건, 2026년 11월 23건</desc>
+  <desc id="desc">최근 1년 기여 추이 · 2025.11.29 – 2026.11.28 · 기여 43건. 2025년 11월 0건, 2025년 12월 0건, 2026년 1월 0건, 2026년 2월 0건, 2026년 3월 6건, 2026년 4월 0건, 2026년 5월 2건, 2026년 6월 12건, 2026년 7월 0건, 2026년 8월 0건, 2026년 9월 0건, 2026년 10월 0건, 2026년 11월 23건</desc>
   <defs>
     <radialGradient id="light" cx="0.89" cy="-0.15" r="0.98">
       <stop stop-color="#892C26"/><stop offset=".25" stop-color="#6B2324"/><stop offset=".56" stop-color="#391720"/><stop offset="1" stop-color="#140E14"/>
@@ -12,7 +12,7 @@
   <rect x=".75" y=".75" width="958.5" height="248.5" rx="14" fill="url(#light)" stroke="#6A322E" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
   <text x="30" y="41" fill="#F5E7CF" font-size="24" font-weight="700" text-anchor="start">최근 1년 기여 추이</text>
-  <text x="31" y="67" fill="#DCC8BD" font-size="15" font-weight="400" text-anchor="start">2025.11.28 – 2026.11.27   ·   월별 합계</text>
+  <text x="31" y="67" fill="#DCC8BD" font-size="15" font-weight="400" text-anchor="start">2025.11.29 – 2026.11.28   ·   월별 합계</text>
   <text x="930" y="41" fill="#FFD23E" font-size="29" font-weight="700" text-anchor="end">43건</text>
   <text x="930" y="66" fill="#DCC8BD" font-size="14" font-weight="400" text-anchor="end">기간 내 총 기여</text>
   <path d="M62 202 H914" stroke="#75433D" stroke-opacity=".76" stroke-dasharray="3 5"/>

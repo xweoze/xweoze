@@ -40,6 +40,12 @@ def read_url(url, api=False):
             with urlopen(Request(url, headers=headers), timeout=30) as response:
                 return response.read().decode("utf-8")
         except (URLError, TimeoutError) as error:
+            if isinstance(error, HTTPError) and error.code == 403 and "Authorization" in headers:
+                # An Actions token can be scoped to the profile repository while
+                # Pages deployment receipts belong to the separate public blog.
+                message = error.read().decode("utf-8", errors="replace").lower()
+                if "resource not accessible by integration" in message:
+                    return read_url(url)
             if isinstance(error, HTTPError) and error.code not in (408, 429, 500, 502, 503, 504):
                 raise
             if attempt == 2:

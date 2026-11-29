@@ -319,13 +319,10 @@ def generate(root, end):
     contributions, contribution_alt = contribution_card(days)
     activity, activity_alt = activity_card(days, repos)
     languages, language_alt = language_card(repos)
-    period = f"{start:%b %d, %Y} – {end:%b %d, %Y}"
     count = counts["competitions"]
     competition_text = "Unknown" if count is None else str(count)
     stats = f"""
 ## Personal growth
-
-{period} · 365 days
 
 | Activity | Last 365 days |
 | --- | ---: |
@@ -335,11 +332,9 @@ def generate(root, end):
 
 {image_link("growth", growth_alt, "docs/growth.md", 520)}
 
-[Growth criteria and evidence](docs/growth.md)
+---
 
 ## GitHub activity
-
-{period} · Peer comparison includes all current mutual follows.
 
 <p>
 {image_link("contributions", contribution_alt, "docs/github.md", 400)}
@@ -349,8 +344,6 @@ def generate(root, end):
 {image_link("activity", activity_alt, "docs/github.md", 400)}
 {image_link("languages", language_alt, "docs/github.md", 400)}
 </p>
-
-[Activity and language counts](docs/github.md) · [Comparison group and limits](docs/peers.md)
 """
     current = (root / "README.md").read_text()
     readme = replace_section(replace_section(current, "certifications", cert_section), "stats", stats)

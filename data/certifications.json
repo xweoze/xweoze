@@ -3,7 +3,7 @@
     {"id": "ai", "title": "AI"},
     {"id": "security", "title": "Security"},
     {"id": "cloud", "title": "Cloud"},
-    {"id": "programming", "title": "Programming / PCPP"},
+    {"id": "programming", "title": "Programming / PCPP", "display_title": "Programming"},
     {"id": "hardware", "title": "Hardware & Computer Architecture"},
     {"id": "operating-systems", "title": "Operating Systems"},
     {"id": "networking", "title": "Networking"}
@@ -24,6 +24,7 @@
       "earned": "2026-11-16",
       "expires": "2029-11-16",
       "certificate": "https://cp.certmetrics.com/amazon/en/public/verify/credential/aa8fdd3893f04520bfb62887f7ad2503",
+      "certificate_image": "assets/certifications/aws-certified-ai-practitioner-certificate.png",
       "badge": "assets/certifications/aws-certified-ai-practitioner.png",
       "level_source": "https://aws.amazon.com/certification/certified-ai-practitioner/",
       "badge_source": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/images/certification-badges/aif-badge-resized.cdc2da1ba5c67a42174066a8783f07de9b103537.png"

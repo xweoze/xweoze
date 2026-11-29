@@ -49,6 +49,8 @@ def load_certifications(root):
                 raise ValueError(f"Invalid {key} for {item['id']}")
 
         asset(root, item["badge"])
+        if "certificate_image" in item:
+            asset(root, item["certificate_image"])
         certificate = item["certificate"]
         award = (item["issuer"].strip().casefold(), item["title"].strip().casefold())
         if item["id"] in ids or award in awards or certificate in certificates:
@@ -59,6 +61,18 @@ def load_certifications(root):
     return inventory
 
 
+WRAP_POINTS = {
+    "Security": "Se&shy;cu&shy;rity",
+    "Programming": "Pro&shy;gram&shy;ming",
+    "Hardware": "Hard&shy;ware",
+    "Computer": "Com&shy;puter",
+    "Architecture": "Ar&shy;chi&shy;tec&shy;ture",
+    "Operating": "Op&shy;er&shy;at&shy;ing",
+    "Systems": "Sys&shy;tems",
+    "Networking": "Net&shy;work&shy;ing",
+}
+
+
 def render_certifications(inventory: dict, as_of: date) -> str:
     by_area = defaultdict(list)
     for item in inventory["credentials"]:
@@ -66,40 +80,32 @@ def render_certifications(inventory: dict, as_of: date) -> str:
             by_area[item["area"]].append(item)
 
     lines = ["## Certifications", "", "<table>"]
-    empty = []
-    for area in inventory["areas"]:
-        title = escape(area["title"])
-        items = by_area[area["id"]]
-        if not items:
-            empty.append(title)
-            continue
-
-        lines.append(f'  <tr><td colspan="2">{title}')
-        for item in sorted(items, key=lambda item: (item["earned"], item["id"]), reverse=True):
-            name = escape(item["title"])
-            certificate = escape(item["certificate"], quote=True)
-            badge = quote(item["badge"], safe="/")
-            level = escape(item["level"])
-            source = escape(item["level_source"], quote=True)
-            issued = item["earned"]
-            expiry = item.get("expires")
-            validity = f" · Expired {expiry}" if expiry and date.fromisoformat(expiry) < as_of else ""
-            lines.extend([
-                '    <p>',
-                f'      <a href="{certificate}"><img align="left" src="{badge}" width="84"'
-                f' alt="Verify the {name} credential"></a>',
-                f'      <a href="{certificate}">{name}</a><br>',
-                f'      <a href="{source}">{level}</a><br>',
-                f'      <sub>Issued {issued}{validity}</sub><br clear="left">',
-                '    </p>',
-            ])
-        lines.append("  </td></tr>")
-
-    for index in range(0, len(empty), 2):
-        pair = empty[index:index + 2]
-        span = ' colspan="2"' if len(pair) == 1 else ""
-        lines.append("  <tr>" + "".join(f"<td{span}>{title}</td>" for title in pair) + "</tr>")
+    areas = inventory["areas"]
+    for start in range(0, len(areas), 3):
+        lines.append("  <tr>")
+        row = areas[start:start + 3]
+        for area in row:
+            title = escape(area.get("display_title", area["title"]))
+            # GitHub strips CSS and <wbr>. Optional hyphens keep the three columns
+            # inside its narrow mobile README container and stay hidden at full width.
+            for word, breaks in WRAP_POINTS.items():
+                title = title.replace(word, breaks)
+            lines.append(f'    <td width="280" height="150" valign="top"><strong>{title}</strong>')
+            items = sorted(by_area[area["id"]], key=lambda item: (item["earned"], item["id"]), reverse=True)
+            width = "44%" if len(items) > 1 else "84"
+            for offset in range(0, len(items), 2):
+                lines.append("      <br>")
+                for item in items[offset:offset + 2]:
+                    target = item["certificate"]
+                    if "certificate_image" in item:
+                        path = quote(item["certificate_image"], safe="/")
+                        target = f"https://raw.githubusercontent.com/xweoze/xweoze/main/{path}"
+                    badge = quote(item["badge"], safe="/")
+                    name = escape(item["title"], quote=True)
+                    lines.append(f'      <a href="{escape(target, quote=True)}"><img src="{badge}"'
+                                 f' width="{width}" alt="{name}"></a>')
+            lines.append("    </td>")
+        lines.extend('    <td width="280" height="150"></td>' for _ in range(3 - len(row)))
+        lines.append("  </tr>")
     lines.append("</table>")
-    if empty:
-        lines.extend(["", "<sub>Fields without a badge have no listed credential.</sub>"])
     return "\n".join(lines)

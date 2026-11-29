@@ -22,7 +22,7 @@ Monthly totals use the exact counts in the public calendar tooltips. The first a
 | 2026-08 | 0 |
 | 2026-09 | 0 |
 | 2026-10 | 0 |
-| 2026-11 | 23 |
+| 2026-11 | 26 |
 
 ## Repository coverage
 

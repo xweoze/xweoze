@@ -38,11 +38,11 @@ Nov 30, 2025 – Nov 29, 2026 · 365 days
 Nov 30, 2025 – Nov 29, 2026 · Peer comparison includes all current mutual follows.
 
 <p>
-<a href="docs/github.md"><img src="assets/contributions.svg" width="400" alt="43 GitHub contributions from 2025-11-30 through 2026-11-29. Nov 2025: 0, Dec 2025: 0, Jan 2026: 0, Feb 2026: 0, Mar 2026: 6, Apr 2026: 0, May 2026: 2, Jun 2026: 12, Jul 2026: 0, Aug 2026: 0, Sep 2026: 0, Oct 2026: 0, Nov 2026: 23"></a>
-<a href="docs/peers.md"><img src="assets/peers.svg" width="400" alt="xweoze had 43 contributions. The 5 mutual follows had a median of 951. Peer accounts by contribution range: 0: 0, 1–99: 0, 100–499: 1, 500–999: 2, 1,000–1,999: 1, 2,000+: 1."></a>
+<a href="docs/github.md"><img src="assets/contributions.svg" width="400" alt="46 GitHub contributions from 2025-11-30 through 2026-11-29. Nov 2025: 0, Dec 2025: 0, Jan 2026: 0, Feb 2026: 0, Mar 2026: 6, Apr 2026: 0, May 2026: 2, Jun 2026: 12, Jul 2026: 0, Aug 2026: 0, Sep 2026: 0, Oct 2026: 0, Nov 2026: 26"></a>
+<a href="docs/peers.md"><img src="assets/peers.svg" width="400" alt="xweoze had 46 contributions. The 5 mutual follows had a median of 951. Peer accounts by contribution range: 0: 0, 1–99: 0, 100–499: 1, 500–999: 2, 1,000–1,999: 1, 2,000+: 1."></a>
 </p>
 <p>
-<a href="docs/github.md"><img src="assets/activity.svg" width="400" alt="10 active days, 23 contributions on the busiest day, 3 public repositories as of 2026-11-29."></a>
+<a href="docs/github.md"><img src="assets/activity.svg" width="400" alt="11 active days, 23 contributions on the busiest day, 3 public repositories as of 2026-11-29."></a>
 <a href="docs/github.md"><img src="assets/languages.svg" width="400" alt="Primary languages by public repository count. Python 2/3, HTML 1/3. 3 classified · 0 unclassified"></a>
 </p>
 

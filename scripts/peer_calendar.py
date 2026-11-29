@@ -76,7 +76,7 @@ def public_accounts(owner, relation, read_url):
     page = 1
     while True:
         url = f'https://api.github.com/users/{quote(owner, safe="")}/{relation}?per_page=100&page={page}'
-        batch = json.loads(read_url(url))
+        batch = json.loads(read_url(url, api=True))
         if not isinstance(batch, list):
             raise ValueError(f'Invalid public {relation} list')
         for account in batch:

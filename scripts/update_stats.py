@@ -66,10 +66,13 @@ def deployed_blog_revision():
         page += 1
 
 
-def blog_deployments():
+def blog_deployments(root):
     """Return successful Pages publications in deployment order, including rollbacks."""
-    known = []
-    seen = set()
+    path = root / "data/published-posts.json"
+    saved = json.loads(path.read_text())["deployments"] if path.is_file() else []
+    cached = {row["id"]: row for row in saved if "id" in row}
+    receipts = {(row["revision"], row["deployed_at"]): row for row in saved}
+    pending, seen = [], set()
     page = 1
     while True:
         batch = json.loads(read_url(f"{DEPLOYMENTS}?environment=github-pages&per_page=100&page={page}", api=True))
@@ -80,7 +83,10 @@ def blog_deployments():
             if key in seen or not re.fullmatch("[0-9a-f]{40}", deployment["sha"]):
                 raise ValueError("Inconsistent Pages deployment history")
             seen.add(key)
-            known.append((key, deployment["sha"]))
+            if key not in cached:
+                pending.append((key, deployment["sha"]))
+            elif cached[key]["revision"] != deployment["sha"]:
+                raise ValueError("A recorded deployment now has a different source revision")
         if len(batch) < 100:
             break
         page += 1
@@ -100,10 +106,14 @@ def blog_deployments():
             if len(statuses) < 100:
                 break
             page += 1
-        return (sha, min(successes)) if successes else None
+        if successes:
+            return {"id": key, "revision": sha, "deployed_at": min(successes).astimezone(timezone.utc).isoformat()}
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        return sorted((entry for entry in pool.map(publication, known) if entry), key=lambda e: e[1])
+        for row in pool.map(publication, pending):
+            if row:
+                receipts[row["revision"], row["deployed_at"]] = row
+    return sorted(receipts.values(), key=lambda row: datetime.fromisoformat(row["deployed_at"]))
 
 
 @contextmanager
@@ -290,11 +300,13 @@ def generate(root, end):
     days = peer_calendar.calendar_days(USER, start, end, read_url)
     repos = public_repositories()
     revision = deployed_blog_revision()
-    releases = blog_deployments()
+    receipts = blog_deployments(root)
+    releases = [(row["revision"], datetime.fromisoformat(row["deployed_at"])) for row in receipts]
     if not releases or releases[-1][0] != revision:
         raise ValueError("The active Pages release does not match its publication history")
     with blog_checkout(revision) as source:
         outputs, growth_alt, counts = growth.build(root, start, end, inventory, read_url, source, releases)
+    outputs["data/published-posts.json"] = json.dumps({"deployments": receipts}, indent=2) + "\n"
     if revision != deployed_blog_revision():
         raise ValueError("The published blog changed during refresh. Retry with the new deployment.")
     peer_svg, peer_alt, peer_notes = peer_calendar.peer_report(USER, days, read_url)

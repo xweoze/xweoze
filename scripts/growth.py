@@ -226,14 +226,9 @@ def load_reviews(root):
 
 
 def blog_events(root, repo, read_url, end, deployments):
-    # Cache official receipts so a shortened API history cannot erase an old milestone.
-    registry_file = root / 'data/published-posts.json'
-    registry = json.loads(registry_file.read_text()) if registry_file.exists() else {'deployments': []}
-    receipts = {(row['revision'], datetime.fromisoformat(row['deployed_at'])) for row in registry['deployments']}
-    receipts.update(deployments)
-    if len({when for _, when in receipts}) != len(receipts):
+    ordered = sorted(deployments, key=lambda row: row[1])
+    if len({when for _, when in ordered}) != len(ordered):
         raise ValueError('Two different Pages versions share a deployment timestamp')
-    ordered = sorted(receipts, key=lambda row: row[1])
     if not ordered or ordered[-1][0] != git(repo, 'rev-parse', 'HEAD').strip():
         raise ValueError('Most recent successful deployment and blog checkout disagree')
     for sha, when in ordered:
@@ -325,8 +320,7 @@ def blog_events(root, repo, read_url, end, deployments):
         raise ValueError('Review references an unverified article or deployment')
     if source_urls != current:
         raise ValueError('The deployed source tree disagrees with the live post titles, dates or canonical locations')
-    registry = {'deployments': [{'revision': sha, 'deployed_at': when.astimezone(timezone.utc).isoformat()} for sha, when in ordered]}
-    return [event for event in events if event[0] <= end], json.dumps(registry, indent=2) + '\n'
+    return [event for event in events if event[0] <= end]
 
 
 def competition_count(root, start, end):
@@ -408,7 +402,7 @@ def growth_chart(events, start, end):
 def build(root, start, end, inventory, read_url, blog_source, deployments):
     """Render in memory so a partial source failure cannot replace a good report."""
     root = Path(root)
-    events, registry = blog_events(root, blog_source, read_url, end, deployments)
+    events = blog_events(root, blog_source, read_url, end, deployments)
     weights = inventory['level_weights']
     for cred in inventory['credentials']:
         day = date.fromisoformat(cred['earned'])
@@ -445,4 +439,4 @@ def build(root, start, end, inventory, read_url, blog_source, deployments):
     lines.extend('- ' + entry for entry in entries)
     if coverage:
         lines.extend(['', 'Coverage sources · ' + ' · '.join(coverage)])
-    return {'data/published-posts.json': registry, 'assets/growth.svg': chart, 'docs/growth.md': '\n'.join(lines).rstrip() + '\n'}, alt, counts
+    return {'assets/growth.svg': chart, 'docs/growth.md': '\n'.join(lines).rstrip() + '\n'}, alt, counts

@@ -22,7 +22,7 @@ Monthly totals use the exact counts in the public calendar tooltips. The first a
 | 2026-08 | 0 |
 | 2026-09 | 0 |
 | 2026-10 | 0 |
-| 2026-11 | 29 |
+| 2026-11 | 32 |
 
 ## Repository coverage
 
@@ -34,7 +34,7 @@ Repository and language counts use the owner’s public repository list at refre
 | --- | --- | --- |
 | [real-time-monitoring-system](https://github.com/xweoze/real-time-monitoring-system) | Python | No |
 | [xweoze](https://github.com/xweoze/xweoze) | Python | No |
-| [xweoze.github.io](https://github.com/xweoze/xweoze.github.io) | HTML | No |
+| [xweoze.github.io](https://github.com/xweoze/xweoze.github.io) | JavaScript | No |
 
 ## Earlier cards
 

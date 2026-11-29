@@ -1,0 +1,32 @@
+{
+  "areas": [
+    {"id": "ai", "title": "AI"},
+    {"id": "security", "title": "Security"},
+    {"id": "cloud", "title": "Cloud"},
+    {"id": "programming", "title": "Programming / PCPP"},
+    {"id": "hardware", "title": "Hardware & Computer Architecture"},
+    {"id": "operating-systems", "title": "Operating Systems"},
+    {"id": "networking", "title": "Networking"}
+  ],
+  "level_weights": {
+    "Amazon Web Services": {
+      "source": "https://aws.amazon.com/certification/",
+      "levels": {"Foundational": 2, "Associate": 4, "Professional": 6, "Specialty": 4}
+    }
+  },
+  "credentials": [
+    {
+      "id": "aws-certified-ai-practitioner-2026",
+      "title": "AWS Certified AI Practitioner",
+      "issuer": "Amazon Web Services",
+      "area": "ai",
+      "level": "Foundational",
+      "earned": "2026-11-16",
+      "expires": "2029-11-16",
+      "certificate": "https://cp.certmetrics.com/amazon/en/public/verify/credential/aa8fdd3893f04520bfb62887f7ad2503",
+      "badge": "assets/certifications/aws-certified-ai-practitioner.png",
+      "level_source": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+      "badge_source": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/images/certification-badges/aif-badge-resized.cdc2da1ba5c67a42174066a8783f07de9b103537.png"
+    }
+  ]
+}

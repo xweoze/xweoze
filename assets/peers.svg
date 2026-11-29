@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="342" viewBox="0 0 464 342" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Peer contribution distribution</title><desc id="desc">xweoze had 43 contributions. The 5 mutual follows had a median of 951. Peer accounts by contribution range: 0: 0, 1–99: 0, 100–499: 1, 500–999: 2, 1,000–1,999: 1, 2,000+: 1.</desc>
+<rect x="0.5" y="0.5" width="463" height="341" rx="12" fill="#14171c" stroke="#3b4148"/>
+<g font-family="system-ui, sans-serif" fill="#f2eae0">
+<text x="20" y="36" font-size="23" fill="#f2eae0" text-anchor="start" font-weight="650">Peer contribution distribution</text>
+<text x="20" y="65" font-size="18" fill="#f1b566" text-anchor="start" font-weight="600">xweoze  43</text>
+<text x="444" y="65" font-size="18" fill="#f2eae0" text-anchor="end" font-weight="400">Peer median  951</text>
+<text x="20" y="102" font-size="16" fill="#b7b4ad" text-anchor="start" font-weight="400">Contributions</text>
+<text x="444" y="102" font-size="16" fill="#b7b4ad" text-anchor="end" font-weight="400">Peers (n = 5)</text>
+<text x="20" y="133" font-size="18" fill="#f2eae0" text-anchor="start" font-weight="400">0</text>
+<rect x="156" y="121" width="232" height="10" rx="5" fill="#30363d"/>
+<text x="444" y="133" font-size="18" fill="#f2eae0" text-anchor="end" font-weight="400">0</text>
+<text x="20" y="165" font-size="18" fill="#f1b566" text-anchor="start" font-weight="400">1–99</text>
+<rect x="156" y="153" width="232" height="10" rx="5" fill="#30363d"/>
+<text x="444" y="165" font-size="18" fill="#f2eae0" text-anchor="end" font-weight="400">0</text>
+<text x="20" y="197" font-size="18" fill="#f2eae0" text-anchor="start" font-weight="400">100–499</text>
+<rect x="156" y="185" width="232" height="10" rx="5" fill="#30363d"/>
+<rect x="156" y="185" width="116" height="10" rx="5" fill="#a5c1c5"/>
+<text x="444" y="197" font-size="18" fill="#f2eae0" text-anchor="end" font-weight="400">1</text>
+<text x="20" y="229" font-size="18" fill="#f2eae0" text-anchor="start" font-weight="400">500–999</text>
+<rect x="156" y="217" width="232" height="10" rx="5" fill="#30363d"/>
+<rect x="156" y="217" width="232" height="10" rx="5" fill="#a5c1c5"/>
+<text x="444" y="229" font-size="18" fill="#f2eae0" text-anchor="end" font-weight="400">2</text>
+<text x="20" y="261" font-size="18" fill="#f2eae0" text-anchor="start" font-weight="400">1,000–1,999</text>
+<rect x="156" y="249" width="232" height="10" rx="5" fill="#30363d"/>
+<rect x="156" y="249" width="116" height="10" rx="5" fill="#a5c1c5"/>
+<text x="444" y="261" font-size="18" fill="#f2eae0" text-anchor="end" font-weight="400">1</text>
+<text x="20" y="293" font-size="18" fill="#f2eae0" text-anchor="start" font-weight="400">2,000+</text>
+<rect x="156" y="281" width="232" height="10" rx="5" fill="#30363d"/>
+<rect x="156" y="281" width="116" height="10" rx="5" fill="#a5c1c5"/>
+<text x="444" y="293" font-size="18" fill="#f2eae0" text-anchor="end" font-weight="400">1</text>
+<text x="20" y="325" font-size="16" fill="#f1b566" text-anchor="start" font-weight="400">Amber range contains xweoze.</text>
+</g></svg>

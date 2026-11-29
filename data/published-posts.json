@@ -1,0 +1,36 @@
+{
+  "deployments": [
+    {
+      "revision": "98eff4b900818b207c31c0f747a7895c0c07b6af",
+      "deployed_at": "2026-11-26T04:21:36+00:00"
+    },
+    {
+      "revision": "98eff4b900818b207c31c0f747a7895c0c07b6af",
+      "deployed_at": "2026-11-26T04:21:56+00:00"
+    },
+    {
+      "revision": "7d43f0f988eaced2d42f3f8ac02713b1f7fe1399",
+      "deployed_at": "2026-11-26T04:23:07+00:00"
+    },
+    {
+      "revision": "9bb684c0ba7e78b6fa260d9edf07ba6fbbe609b7",
+      "deployed_at": "2026-11-26T04:53:36+00:00"
+    },
+    {
+      "revision": "43355edd9ae14e9f3cd0ff2c1a4d9af31d0d0707",
+      "deployed_at": "2026-11-26T05:15:05+00:00"
+    },
+    {
+      "revision": "0dc6979c6493947a38f94029172112f7f78b0c03",
+      "deployed_at": "2026-11-26T06:21:24+00:00"
+    },
+    {
+      "revision": "b82d0463d907780a2e64e08c4929521c878bb2c6",
+      "deployed_at": "2026-11-26T07:33:19+00:00"
+    },
+    {
+      "revision": "e258df6d20f80697ddfc2058094e94a61bd0c7a1",
+      "deployed_at": "2026-11-26T14:20:25+00:00"
+    }
+  ]
+}

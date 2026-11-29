@@ -1,8 +1,54 @@
-<a href="https://xweoze.github.io/"><img src="assets/afterglow-door.svg" width="42" height="45" alt="Afterglow Jazz Club 블로그로 이동"></a>
+<!-- certifications:start -->
+## Certifications
+
+<table>
+  <tr><td colspan="2">AI
+    <p>
+      <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/aa8fdd3893f04520bfb62887f7ad2503"><img align="left" src="assets/certifications/aws-certified-ai-practitioner.png" width="84" alt="Verify the AWS Certified AI Practitioner credential"></a>
+      <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/aa8fdd3893f04520bfb62887f7ad2503">AWS Certified AI Practitioner</a><br>
+      <a href="https://aws.amazon.com/certification/certified-ai-practitioner/">Foundational</a><br>
+      <sub>Issued 2026-11-16</sub><br clear="left">
+    </p>
+  </td></tr>
+  <tr><td>Security</td><td>Cloud</td></tr>
+  <tr><td>Programming / PCPP</td><td>Hardware &amp; Computer Architecture</td></tr>
+  <tr><td>Operating Systems</td><td>Networking</td></tr>
+</table>
+
+<sub>Fields without a badge have no listed credential.</sub>
+<!-- certifications:end -->
 
 <!-- stats:start -->
-<p><img src="assets/contributions.svg" width="100%" alt="최근 1년 기여 추이 · 2025.11.30 – 2026.11.29 · 기여 43건. 2025년 11월 0건, 2025년 12월 0건, 2026년 1월 0건, 2026년 2월 0건, 2026년 3월 6건, 2026년 4월 0건, 2026년 5월 2건, 2026년 6월 12건, 2026년 7월 0건, 2026년 8월 0건, 2026년 9월 0건, 2026년 10월 0건, 2026년 11월 23건"></p>
-<p><img src="assets/activity.svg" width="49%" alt="활동 통계 · 최근 1년 10일 기여, 하루 최다 23건. 공개 저장소 3개."> <img src="assets/languages.svg" width="49%" alt="주요 언어 비중 · 공개 저장소 수 기준. Python 2/3개, HTML 1/3개. 주 언어 지정 3개(fork 0개 포함) · 미지정 0개 제외"></p>
+## Personal growth
+
+Nov 30, 2025 – Nov 29, 2026 · 365 days
+
+| Activity | Last 365 days |
+| --- | ---: |
+| New blog posts | 1 |
+| Credentials earned | 1 |
+| Competitions entered | Unknown |
+
+<a href="docs/growth.md"><img src="assets/growth.svg" width="520" alt="Cumulative personal learning points, 2025-11-30 through 2026-11-29. Opening 0, closing 5. Articles 3 points. Credentials 2 points."></a>
+
+[Growth criteria and evidence](docs/growth.md)
+
+## GitHub activity
+
+Nov 30, 2025 – Nov 29, 2026 · Peer comparison includes all current mutual follows.
+
+<p>
+<a href="docs/github.md"><img src="assets/contributions.svg" width="400" alt="43 GitHub contributions from 2025-11-30 through 2026-11-29. Nov 2025: 0, Dec 2025: 0, Jan 2026: 0, Feb 2026: 0, Mar 2026: 6, Apr 2026: 0, May 2026: 2, Jun 2026: 12, Jul 2026: 0, Aug 2026: 0, Sep 2026: 0, Oct 2026: 0, Nov 2026: 23"></a>
+<a href="docs/peers.md"><img src="assets/peers.svg" width="400" alt="xweoze had 43 contributions. The 5 mutual follows had a median of 951. Peer accounts by contribution range: 0: 0, 1–99: 0, 100–499: 1, 500–999: 2, 1,000–1,999: 1, 2,000+: 1."></a>
+</p>
+<p>
+<a href="docs/github.md"><img src="assets/activity.svg" width="400" alt="10 active days, 23 contributions on the busiest day, 3 public repositories as of 2026-11-29."></a>
+<a href="docs/github.md"><img src="assets/languages.svg" width="400" alt="Primary languages by public repository count. Python 2/3, HTML 1/3. 3 classified · 0 unclassified"></a>
+</p>
+
+[Activity and language counts](docs/github.md) · [Comparison group and limits](docs/peers.md)
 <!-- stats:end -->
 
-[Tistory](https://essay7345.tistory.com/) · [Instagram](https://www.instagram.com/xweoze/) · [이메일](mailto:ww3777772@naver.com)
+[Tistory](https://essay7345.tistory.com/) · [Instagram](https://www.instagram.com/xweoze/) · [Email](mailto:ww3777772@naver.com)
+
+<a href="https://xweoze.github.io/"><img src="assets/afterglow-entrance.webp" width="800" alt="Enter Afterglow Jazz Club, xweoze’s blog"></a>

@@ -1,227 +1,378 @@
-"""Regenerate the profile cards from xweoze's public GitHub data."""
+"""Refresh the profile from the public GitHub calendars, repository list and blog."""
+import calendar
 import json
 import os
 import re
+import subprocess
+import tempfile
+import time
 from collections import Counter
-from datetime import date, datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
 from html import escape
-from html.parser import HTMLParser
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-USER = 'xweoze'
+import certifications
+import growth
+import peer_calendar
+
+USER = "xweoze"
 ROOT = Path(__file__).resolve().parents[1]
-KST = timezone(timedelta(hours=9))
-INK = '#140E14'
-CREAM = '#F5E7CF'
-AMBER = '#FFD23E'
-ORANGE = '#FA5728'
-MUTED = '#DCC8BD'
-BORDER = '#6A322E'
+BLOG_REPO = "https://github.com/xweoze/xweoze.github.io.git"
+DEPLOYMENTS = "https://api.github.com/repos/xweoze/xweoze.github.io/deployments"
+INK, CREAM, AMBER, MUTED, BORDER = "#14171c", "#f2eae0", "#f1b566", "#b7b4ad", "#383c42"
 
 
 def read_url(url, api=False):
-    headers = {'User-Agent': 'xweoze-profile', 'Accept-Language': 'en-US'}
+    headers = {"User-Agent": "xweoze-profile", "Accept-Language": "en-US"}
     if api:
-        headers['Accept'] = 'application/vnd.github+json'
-        if os.environ.get('GITHUB_TOKEN'):
-            headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
-    with urlopen(Request(url, headers=headers), timeout=30) as response:
-        return response.read().decode('utf-8')
+        if urlsplit(url).netloc != "api.github.com":
+            raise ValueError("Unexpected GitHub API host")
+        headers["Accept"] = "application/vnd.github+json"
+        if token := os.environ.get("GITHUB_TOKEN"):
+            headers["Authorization"] = "Bearer " + token
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers=headers), timeout=30) as response:
+                return response.read().decode("utf-8")
+        except (URLError, TimeoutError) as error:
+            if isinstance(error, HTTPError) and error.code not in (408, 429, 500, 502, 503, 504):
+                raise
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
 
 
-class Calendar(HTMLParser):
-    """Join each calendar cell to its accessible, exact contribution count."""
 
-    def __init__(self):
-        super().__init__()
-        self.dates = {}
-        self.counts = {}
-        self.tip = None
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == 'td' and attrs.get('data-date'):
-            self.dates[attrs['id']] = date.fromisoformat(attrs['data-date'])
-        elif tag == 'tool-tip':
-            self.tip = attrs.get('for')
-
-    def handle_data(self, data):
-        if self.tip in self.dates:
-            match = re.fullmatch(r'\s*(No|[\d,]+) contributions? on .+\s*', data)
-            if match:
-                value = match[1]
-                self.counts[self.dates[self.tip]] = 0 if value == 'No' else int(value.replace(',', ''))
-
-    def handle_endtag(self, tag):
-        if tag == 'tool-tip':
-            self.tip = None
+def deployed_blog_revision():
+    page = 1
+    while True:
+        batch = json.loads(read_url(f"{DEPLOYMENTS}?environment=github-pages&per_page=30&page={page}", api=True))
+        if not isinstance(batch, list):
+            raise ValueError("Expected a GitHub Pages deployment list")
+        for deployment in batch:
+            states = json.loads(read_url(f"{DEPLOYMENTS}/{int(deployment['id'])}/statuses?per_page=1", api=True))
+            if states and states[0]["state"] == "success":
+                sha = deployment["sha"]
+                if not re.fullmatch("[0-9a-f]{40}", sha):
+                    raise ValueError("Invalid GitHub Pages revision")
+                return sha
+        if len(batch) < 30:
+            raise ValueError("No active successful GitHub Pages deployment")
+        page += 1
 
 
-def contribution_days(start, end):
-    counts = {}
-    for year in range(start.year, end.year + 1):
-        url = f'https://github.com/users/{USER}/contributions?from={year}-01-01&to={year}-12-31'
-        calendar = Calendar()
-        calendar.feed(read_url(url))
-        counts.update(calendar.counts)
-    dates = [start + timedelta(days=n) for n in range((end - start).days + 1)]
-    # A changed or partial response must never turn missing dates into zeroes.
-    return {day: counts[day] for day in dates}
+def blog_deployments():
+    """Return successful Pages publications in deployment order, including rollbacks."""
+    known = []
+    seen = set()
+    page = 1
+    while True:
+        batch = json.loads(read_url(f"{DEPLOYMENTS}?environment=github-pages&per_page=100&page={page}", api=True))
+        if not isinstance(batch, list):
+            raise ValueError("Invalid Pages deployment history")
+        for deployment in batch:
+            key = int(deployment["id"])
+            if key in seen or not re.fullmatch("[0-9a-f]{40}", deployment["sha"]):
+                raise ValueError("Inconsistent Pages deployment history")
+            seen.add(key)
+            known.append((key, deployment["sha"]))
+        if len(batch) < 100:
+            break
+        page += 1
+
+    def publication(deployment):
+        key, sha = deployment
+        page = 1
+        successes = []
+        while True:
+            url = f"{DEPLOYMENTS}/{key}/statuses?per_page=100&page={page}"
+            statuses = json.loads(read_url(url, api=True))
+            if not isinstance(statuses, list):
+                raise ValueError("Invalid Pages deployment status history")
+            for state in statuses:
+                if state["state"] == "success":
+                    successes.append(datetime.fromisoformat(state["created_at"].replace("Z", "+00:00")))
+            if len(statuses) < 100:
+                break
+            page += 1
+        return (sha, min(successes)) if successes else None
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        return sorted((entry for entry in pool.map(publication, known) if entry), key=lambda e: e[1])
+
+
+@contextmanager
+def blog_checkout(revision):
+    # Only the publication source and its history are needed. Archives, audio and
+    # images can stay on GitHub during a scheduled refresh.
+    with tempfile.TemporaryDirectory() as temporary:
+        supplied = os.environ.get("BLOG_SOURCE")
+        source = Path(supplied).resolve() if supplied else Path(temporary) / "blog"
+        if not supplied:
+            subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout",
+                            "--single-branch", "--branch", "main", BLOG_REPO, str(source)], check=True)
+            subprocess.run(["git", "-C", str(source), "sparse-checkout", "set", "_posts"], check=True)
+            subprocess.run(["git", "-C", str(source), "checkout", "--quiet", "--detach", revision], check=True)
+        def rev_parse(flag):
+            return subprocess.check_output(["git", "-C", str(source), "rev-parse", flag], text=True).strip()
+        if rev_parse("HEAD") != revision or rev_parse("--is-shallow-repository") != "false":
+            raise ValueError("The blog checkout must include the full history of the deployed commit")
+        yield source
 
 
 def public_repositories():
     repos = {}
     page = 1
     while True:
-        url = f'https://api.github.com/users/{USER}/repos?type=owner&per_page=100&page={page}'
+        url = f"https://api.github.com/users/{USER}/repos?type=owner&per_page=100&page={page}"
         batch = json.loads(read_url(url, api=True))
         if not isinstance(batch, list):
-            raise ValueError('GitHub did not return a repository list')
+            raise ValueError("GitHub did not return a repository list")
         for repo in batch:
-            if repo['owner']['login'].lower() == USER and not repo['private']:
-                repos[repo['id']] = repo
+            if repo["owner"]["login"].casefold() == USER and not repo["private"]:
+                if repo["id"] in repos:
+                    raise ValueError("Repository pages overlap. Retry with a consistent list.")
+                repos[repo["id"]] = repo
         if len(batch) < 100:
-            return list(repos.values())
+            return sorted(repos.values(), key=lambda r: r["name"].casefold())
         page += 1
 
 
-def label(x, y, value, size=16, color=CREAM, weight=400, anchor='start'):
+def label(x, y, text, size=16, color=CREAM, weight=400, anchor="start"):
     return (f'<text x="{x:g}" y="{y:g}" fill="{color}" font-size="{size}" '
-            f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
+            f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(text))}</text>')
 
 
-def card(width, height, title, description, elements):
-    elements = '\n  '.join(elements)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc" lang="ko">
+def card(height, title, description, elements):
+    content = "\n  ".join(elements)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="{height}" viewBox="0 0 420 {height}" role="img" aria-labelledby="title desc" lang="en">
   <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(description)}</desc>
-  <defs>
-    <radialGradient id="light" cx="0.89" cy="-0.15" r="0.98">
-      <stop stop-color="#892C26"/><stop offset=".25" stop-color="#6B2324"/><stop offset=".56" stop-color="#391720"/><stop offset="1" stop-color="{INK}"/>
-    </radialGradient>
-    <linearGradient id="area" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="{AMBER}" stop-opacity=".50"/><stop offset=".55" stop-color="{ORANGE}" stop-opacity=".27"/><stop offset="1" stop-color="#892C26" stop-opacity=".10"/>
-    </linearGradient>
-  </defs>
-  <rect x=".75" y=".75" width="{width - 1.5}" height="{height - 1.5}" rx="14" fill="url(#light)" stroke="{BORDER}" stroke-width="1.5"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif">
-  {elements}
+  <rect x=".5" y=".5" width="419" height="{height-1}" rx="12" fill="{INK}" stroke="{BORDER}"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  {content}
   </g>
 </svg>
 '''
 
 
 def contribution_card(days):
-    start, end = min(days), max(days)
     monthly = Counter()
     for day, count in sorted(days.items()):
-        monthly[(day.year, day.month)] += count
+        monthly[day.year, day.month] += count
     months = list(monthly)
     total = sum(monthly.values())
-    period = f'{start:%Y.%m.%d} – {end:%Y.%m.%d}'
-    title = '최근 1년 기여 추이'
-    alt = f'{title} · {period} · 기여 {total}건. ' + ', '.join(
-        f'{y}년 {m}월 {n}건' for (y, m), n in monthly.items())
-    elements = [
-        label(30, 41, title, 24, weight=700),
-        label(31, 67, f'{period}   ·   월별 합계', 15, MUTED),
-        label(930, 41, f'{total:,}건', 29, AMBER, 700, 'end'),
-        label(930, 66, '기간 내 총 기여', 14, MUTED, anchor='end'),
-    ]
-    top, bottom, left, right = 99, 202, 62, 914
-    peak = max(monthly.values(), default=0)
-    exponent = 10 ** max(0, len(str(peak)) - 2)
-    tick_step = max(1, ((peak + 3 * exponent - 1) // (3 * exponent)) * exponent)
-    scale = 3 * tick_step
-    for n in range(4):
-        y = bottom - (bottom - top) * n / 3
-        elements.append(f'<path d="M{left} {y:g} H{right}" stroke="#75433D" stroke-opacity=".76" stroke-dasharray="3 5"/>')
-        elements.append(label(44, y + 5, n * tick_step, 14, MUTED, anchor='end'))
+    title = "Contribution history"
+    alt = f"{total:,} GitHub contributions from {min(days)} through {max(days)}. " + ", ".join(
+        f"{calendar.month_abbr[m]} {y}: {n:,}" for (y, m), n in monthly.items())
+    elements = [label(22, 35, title, 22, weight=650), label(398, 36, f"{total:,}", 26, AMBER, 700, "end"),
+                label(22, 61, "Monthly contributions", 16, MUTED)]
+    left, right, top, bottom = 50, 384, 103, 253
+    peak = max(monthly.values())
+    order = 10 ** max(0, len(str(peak)) - 2)
+    step = max(1, ((peak + 2 * order - 1) // (2 * order)) * order)
+    for i in range(3):
+        y = bottom - i * (bottom - top) / 2
+        elements.extend([f'<path d="M{left} {y:g} H{right}" stroke="{BORDER}" stroke-dasharray="3 4"/>',
+                         label(left - 8, y + 5, i * step, 15, MUTED, anchor="end")])
     points = []
     for i, (year, month) in enumerate(months):
-        x = left + (right - left) * i / max(len(months) - 1, 1)
-        y = bottom - (bottom - top) * monthly[year, month] / scale
+        x = left + (right - left) * i / max(1, len(months)-1)
+        y = bottom - (bottom - top) * monthly[year, month] / (2 * step)
         points.append((x, y))
-        tick = f'{str(year)[-2:]}.{month:02}' if i in (0, len(months)-1) or month == 1 else f'{month}월'
-        elements.append(label(x, 228, tick, 14, MUTED, anchor='middle'))
-    curve = 'M' + ' L'.join(f'{x:g} {y:g}' for x, y in points)
-    elements.extend([
-        f'<path d="{curve} L{right} {bottom} H{left} Z" fill="url(#area)"/>',
-        f'<path d="{curve}" fill="none" stroke="{AMBER}" stroke-width="3" stroke-linejoin="round"/>',
-    ])
-    for (x, y), n in zip(points, monthly.values()):
-        if n:
-            elements.append(f'<circle cx="{x:g}" cy="{y:g}" r="4.5" stroke="{AMBER}" stroke-width="2" fill="{INK}"/>')
-    if peak:
-        i = list(monthly.values()).index(peak)
-        x, y = points[i]
-        elements.append(label(x, y - 11, f'{peak}건', 14, AMBER, 700, 'middle'))
-    return card(960, 250, title, alt, elements), alt
+        if i in {0, len(months)//2, len(months)-1}:
+            elements.append(label(x, 282, f"{calendar.month_abbr[month]} ’{year%100:02}", 15, MUTED, anchor="middle"))
+    curve = "M" + " L".join(f"{x:g} {y:g}" for x, y in points)
+    elements.extend([f'<path d="{curve} V{bottom} H{left} Z" fill="{AMBER}" fill-opacity=".10"/>',
+                     f'<path d="{curve}" fill="none" stroke="{AMBER}" stroke-width="3" stroke-linejoin="round"/>'])
+    for (x, y), count in zip(points, monthly.values()):
+        if count:
+            elements.append(f'<circle cx="{x:g}" cy="{y:g}" r="3.5" fill="{AMBER}"/>')
+    return card(310, title, alt, elements), alt
 
 
 def activity_card(days, repos):
-    title = '활동 통계'
-    stats = [(sum(n > 0 for n in days.values()), '일', '기여한 날'),
-             (max(days.values()), '건', '하루 최다 기여'),
-             (len(repos), '개', '공개 저장소')]
-    alt = f'{title} · 최근 1년 {stats[0][0]}일 기여, 하루 최다 {stats[1][0]}건. 공개 저장소 {len(repos)}개.'
-    elements = [label(25, 40, title, 23, weight=700)]
-    for i, (n, unit, metric) in enumerate(stats):
-        x = 25 + i * 150
-        if i:
-            elements.append(f'<path d="M{x - 14} 66 V133" stroke="#892C26" stroke-opacity=".8"/>')
-        elements.extend([label(x, 98, f'{n:,}{unit}', 32, AMBER, 700),
-                         label(x, 130, metric, 17)])
-    elements.append(label(25, 181, '기여는 최근 1년, 저장소는 기준일 현재', 15, MUTED))
-    return card(475, 205, title, alt, elements), alt
+    title = "Activity snapshot"
+    active = sum(count > 0 for count in days.values())
+    peak = max(days.values())
+    alt = f"{active:,} active days, {peak:,} contributions on the busiest day, {len(repos):,} public repositories as of {max(days)}."
+    elements = [label(22, 36, title, 22, weight=650)]
+    for i, (value, name) in enumerate(((active, "Active days"), (peak, "Peak day"), (len(repos), "Public repos"))):
+        x = 22 + i * 135
+        elements.extend([label(x, 92, f"{value:,}", 33, AMBER, 650), label(x, 120, name, 17)])
+    return card(162, title, alt, elements), alt
 
 
 def language_card(repos):
-    title = '주요 언어 비중 · 공개 저장소 수 기준'
-    counts = Counter(r['language'] for r in repos if r['language'])
-    total = sum(counts.values())
-    forks = sum(r['fork'] for r in repos if r['language'])
-    ranked = sorted(counts.items(), key=lambda p: (-p[1], p[0]))
+    title = "Primary languages"
+    ranked = sorted(Counter(r["language"] for r in repos if r["language"]).items(), key=lambda p: (-p[1], p[0]))
+    total = sum(n for _, n in ranked)
+    omitted = len(repos) - total
+    detail = f"{total} classified · {omitted} unclassified"
+    alt = title + " by public repository count. " + ", ".join(f"{name} {n}/{total}" for name, n in ranked) + ". " + detail
+    elements = [label(22, 36, title, 22, weight=650), label(22, 61, detail, 16, MUTED)]
     values = ranked[:3]
     if len(ranked) > 3:
-        values.append(('기타', sum(n for _, n in ranked[3:])))
-    detail = f'주 언어 지정 {total}개(fork {forks}개 포함) · 미지정 {len(repos) - total}개 제외'
-    alt = title + '. ' + ', '.join(f'{name} {n}/{total}개' for name, n in ranked) + '. ' + detail
-    elements = [label(25, 40, title, 22, weight=700)]
+        values.append(("Other", sum(n for _, n in ranked[3:])))
     for i, (name, n) in enumerate(values):
-        y = 75 + i * (28 if len(values) == 4 else 31)
-        pct = 100 * n / total
-        elements.extend([
-            label(25, y+5, name, 18, weight=600),
-            f'<rect x="145" y="{y-7}" width="165" height="8" rx="4" fill="#583030"/>',
-            f'<rect x="145" y="{y-7}" width="{165*n/total:g}" height="8" rx="4" fill="{[AMBER, ORANGE, "#E9A68A", "#F5E7CF"][i]}"/>',
-            label(451, y+5, f'{pct:.1f}'.removesuffix('.0') + f'% · {n}개', 16, CREAM, 500, 'end'),
-        ])
+        y = 93 + i * 33
+        # Each language has its own label row so full GitHub Linguist names fit.
+        elements.extend([label(22, y, name, 16), label(396, y, f"{n} / {total}", 16, MUTED, anchor="end"),
+                         f'<rect x="22" y="{y+5}" width="374" height="4" rx="2" fill="{BORDER}"/>',
+                         f'<rect x="22" y="{y+5}" width="{374*n/total:g}" height="4" rx="2" fill="{AMBER}"/>'])
     if not total:
-        elements.append(label(25, 100, '주 언어가 지정된 공개 저장소가 없습니다.', 17))
-    elements.append(label(25, 181, detail, 14, MUTED))
-    return card(475, 205, title, alt, elements), alt
+        elements.append(label(22, 95, "No classified repositories", 17))
+    return card(96 + max(1, len(values))*33, title, alt, elements), alt
 
 
-def write_cards(days, repos):
-    contributions, ca = contribution_card(days)
-    activity, aa = activity_card(days, repos)
-    languages, la = language_card(repos)
-    images = f'''<!-- stats:start -->
-<p><img src="assets/contributions.svg" width="100%" alt="{escape(ca, quote=True)}"></p>
-<p><img src="assets/activity.svg" width="49%" alt="{escape(aa, quote=True)}"> <img src="assets/languages.svg" width="49%" alt="{escape(la, quote=True)}"></p>
-<!-- stats:end -->'''
-    readme = ROOT / 'README.md'
-    current = readme.read_text(encoding='utf-8')
-    content, n = re.subn(r'<!-- stats:start -->.*?<!-- stats:end -->', lambda _: images, current, flags=re.S)
-    if n != 1:
-        raise ValueError('README needs one pair of statistics markers')
-    for name, svg in [('contributions', contributions), ('activity', activity), ('languages', languages)]:
-        (ROOT / 'assets' / f'{name}.svg').write_text(svg, encoding='utf-8')
-    readme.write_text(content, encoding='utf-8')
+def github_notes(days, repos):
+    start, end = min(days), max(days)
+    monthly = Counter()
+    for day, count in sorted(days.items()):
+        monthly[day.strftime("%Y-%m")] += count
+    results = [
+        "# GitHub activity sources", "",
+        f"The calendar covers {start} through {end}, inclusive. The window ends on the current UTC date. "
+        "GitHub assigns the day shown for each contribution. A refresh during the day can precede later activity.", "",
+        "## Contribution history", "",
+        "Monthly totals use the exact counts in the public calendar tooltips. The first and last months can be partial. "
+        "Active days have at least one contribution. Peak day is the largest daily count. "
+        "The calendar can include commits, issues, reviews, pull requests and anonymized private activity, depending on the account’s settings.", "",
+        "[Public profile](https://github.com/xweoze) · [GitHub counting rules](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference)", "",
+        "| Month | Contributions |", "| --- | ---: |",
+        *(f"| {month} | {count:,} |" for month, count in monthly.items()), "",
+        "## Repository coverage", "",
+        f"Repository and language counts use the owner’s public repository list at refresh ({end}). "
+        "Each repository with a primary language contributes one vote. Forks are eligible. "
+        "Unclassified repositories appear in the public repository count only. Historical contribution counts can include activity in other owners’ repositories.", "",
+        "[Public repository list](https://api.github.com/users/xweoze/repos?type=owner&per_page=100) · [GitHub repository API](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user)", "",
+        "| Repository | Primary language | Fork |", "| --- | --- | --- |",
+        *(f'| [{r["name"]}]({r["html_url"]}) | {r["language"] or "Unclassified"} | {"Yes" if r["fork"] else "No"} |' for r in repos), "",
+        "## Earlier cards", "",
+        "The November 26, 2026 snapshot showed 31 contributions and eight public repositories. Four had a primary language. "
+        "The next day’s snapshot showed 43 contributions and three public repositories, all classified. The cards preserve what the sources returned on each date. "
+        "The repository history does not identify the cause of the change.", "",
+        "[November 26 snapshot](https://github.com/xweoze/xweoze/blob/7151ae2ce816e259660123281e4be19f797b5f44/README.md) · "
+        "[November 27 snapshot](https://github.com/xweoze/xweoze/blob/b5d95e268260d1f7c4b07f430a90bb0a47f2de46/README.md)", "",
+        "## Refresh", "",
+        "The existing profile workflow runs daily at 16:23 UTC. Changes to the credential or competition inventory, badge assets and generator code trigger it on the default branch. "
+        "Published blog changes are picked up on the next run. The workflow also supports manual runs and the optional `blog-published` repository dispatch event.", "",
+        "To regenerate locally, install the packages in `scripts/growth-requirements.txt` and run `python3 scripts/update_stats.py`. "
+        "The generator reads GitHub Pages’ active deployment and retrieves its post history. Set `BLOG_SOURCE` to reuse a complete local checkout of that revision. "
+        "A source error aborts the refresh. A subsequent successful run updates the existing files.", "",
+        "[Back to profile](../README.md)", "",
+    ]
+    return "\n".join(results)
 
 
-if __name__ == '__main__':
-    today = datetime.now(KST).date()
-    write_cards(contribution_days(today - timedelta(days=364), today), public_repositories())
+def image_link(asset, alt, target, width):
+    return (f'<a href="{target}"><img src="assets/{asset}.svg" width="{width}" '
+            f'alt="{escape(alt, quote=True)}"></a>')
+
+
+def replace_section(current, name, body):
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    if current.count(start) != 1 or current.count(end) != 1 or current.index(start) > current.index(end):
+        raise ValueError(f"README needs one ordered pair of {name} markers")
+    return re.sub(re.escape(start) + ".*?" + re.escape(end),
+                  lambda _: f"{start}\n{body.strip()}\n{end}", current, flags=re.S)
+
+
+def generate(root, end):
+    start = end - timedelta(days=364)
+    inventory = certifications.load_certifications(root)
+    cert_section = certifications.render_certifications(inventory, end)
+    days = peer_calendar.calendar_days(USER, start, end, read_url)
+    repos = public_repositories()
+    revision = deployed_blog_revision()
+    releases = blog_deployments()
+    if not releases or releases[-1][0] != revision:
+        raise ValueError("The active Pages release does not match its publication history")
+    with blog_checkout(revision) as source:
+        outputs, growth_alt, counts = growth.build(root, start, end, inventory, read_url, source, releases)
+    if revision != deployed_blog_revision():
+        raise ValueError("The published blog changed during refresh. Retry with the new deployment.")
+    peer_svg, peer_alt, peer_notes = peer_calendar.peer_report(USER, days, read_url)
+    contributions, contribution_alt = contribution_card(days)
+    activity, activity_alt = activity_card(days, repos)
+    languages, language_alt = language_card(repos)
+    period = f"{start:%b %d, %Y} – {end:%b %d, %Y}"
+    count = counts["competitions"]
+    competition_text = "Unknown" if count is None else str(count)
+    stats = f"""
+## Personal growth
+
+{period} · 365 days
+
+| Activity | Last 365 days |
+| --- | ---: |
+| New blog posts | {counts["posts"]:,} |
+| Credentials earned | {counts["credentials"]:,} |
+| Competitions entered | {competition_text} |
+
+{image_link("growth", growth_alt, "docs/growth.md", 520)}
+
+[Growth criteria and evidence](docs/growth.md)
+
+## GitHub activity
+
+{period} · Peer comparison includes all current mutual follows.
+
+<p>
+{image_link("contributions", contribution_alt, "docs/github.md", 400)}
+{image_link("peers", peer_alt, "docs/peers.md", 400)}
+</p>
+<p>
+{image_link("activity", activity_alt, "docs/github.md", 400)}
+{image_link("languages", language_alt, "docs/github.md", 400)}
+</p>
+
+[Activity and language counts](docs/github.md) · [Comparison group and limits](docs/peers.md)
+"""
+    current = (root / "README.md").read_text()
+    readme = replace_section(replace_section(current, "certifications", cert_section), "stats", stats)
+    outputs.update({"README.md": readme, "assets/contributions.svg": contributions,
+                    "assets/activity.svg": activity, "assets/languages.svg": languages,
+                    "assets/peers.svg": peer_svg, "docs/github.md": github_notes(days, repos),
+                    "docs/peers.md": peer_notes})
+    return outputs
+
+
+def save(root, outputs):
+    # Finish every fetch and render before touching a tracked output. Stage files
+    # on the same filesystem for atomic replacement and roll back a write failure.
+    with tempfile.TemporaryDirectory(dir=root) as temporary:
+        stage = Path(temporary)
+        changed = []
+        for name, text in outputs.items():
+            target = root / name
+            old = target.read_bytes() if target.exists() else None
+            updated = text.encode("utf-8")
+            if old == updated:
+                continue
+            staged = stage / name
+            staged.parent.mkdir(parents=True, exist_ok=True)
+            staged.write_bytes(updated)
+            changed.append((target, staged, old))
+        replaced = []
+        try:
+            for target, staged, old in changed:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(staged, target)
+                replaced.append((target, old))
+        except BaseException:
+            for target, old in reversed(replaced):
+                if old is None:
+                    target.unlink()
+                else:
+                    target.write_bytes(old)
+            raise
+
+
+if __name__ == "__main__":
+    save(ROOT, generate(ROOT, datetime.now(timezone.utc).date()))

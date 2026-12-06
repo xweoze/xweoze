@@ -1,6 +1,6 @@
 # GitHub activity sources
 
-The calendar covers 2025-12-06 through 2026-12-05, inclusive. The window ends on the current UTC date. GitHub assigns the day shown for each contribution. A refresh during the day can precede later activity.
+The calendar covers 2025-12-07 through 2026-12-06, inclusive. The window ends on the current UTC date. GitHub assigns the day shown for each contribution. A refresh during the day can precede later activity.
 
 ## Contribution history
 
@@ -22,11 +22,11 @@ Monthly totals use the exact counts in the public calendar tooltips. The first a
 | 2026-09 | 0 |
 | 2026-10 | 0 |
 | 2026-11 | 34 |
-| 2026-12 | 1 |
+| 2026-12 | 2 |
 
 ## Repository coverage
 
-Repository and language counts use the owner’s public repository list at refresh (2026-12-05). Each repository with a primary language contributes one vote. Forks are eligible. Unclassified repositories appear in the public repository count only. Historical contribution counts can include activity in other owners’ repositories.
+Repository and language counts use the owner’s public repository list at refresh (2026-12-06). Each repository with a primary language contributes one vote. Forks are eligible. Unclassified repositories appear in the public repository count only. Historical contribution counts can include activity in other owners’ repositories.
 
 [Public repository list](https://api.github.com/users/xweoze/repos?type=owner&per_page=100) · [GitHub repository API](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user)
 

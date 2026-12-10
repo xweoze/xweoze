@@ -1,6 +1,6 @@
 # Learning record
 
-Updated for 2026-12-09. Dates use Asia/Seoul. The activity counts cover 2025-12-10 through 2026-12-09, including both dates.
+Updated for 2026-12-10. Dates use Asia/Seoul. The activity counts cover 2025-12-11 through 2026-12-10, including both dates.
 
 ## How the chart works
 
@@ -28,7 +28,8 @@ The deployed blog supplies its complete search index and sitemap. The generator 
 
 | Date | Record | Points | Evidence |
 | --- | --- | ---: | --- |
-| 2026-11-26 | [GitHub에서 내 소개와 첫 글을 연결하는 법](https://github.com/xweoze/xweoze.github.io/blob/7d43f0f988eaced2d42f3f8ac02713b1f7fe1399/_posts/2026-11-26-profile-and-pages.md) | 3 | First public deployment · published text, procedure (3 numbered steps), [linked resource](https://github.com/xweoze/xweoze.github.io) · [Read article](https://xweoze.github.io/posts/profile-and-pages/) |
+| 2026-12-10 | [Magic Glow Jazz Club 이용하는 방법](https://github.com/xweoze/xweoze.github.io/blob/d3097f7431e1b2facf42e608bd408a7bd27bcb50/_posts/2026-12-09-magic-glow-jazz-club-guide.md) | 0 | First public deployment · No qualifying features remain · [Read article](https://xweoze.github.io/posts/magic-glow-jazz-club-guide/) |
+| 2026-11-26 | [GitHub에서 내 소개와 첫 글을 연결하는 법](https://github.com/xweoze/xweoze.github.io/blob/7d43f0f988eaced2d42f3f8ac02713b1f7fe1399/_posts/2026-11-26-profile-and-pages.md) | 3 | First public deployment · published text, procedure (3 numbered steps), [linked resource](https://github.com/xweoze/xweoze.github.io) |
 | 2026-11-16 | [AWS Certified AI Practitioner](https://cp.certmetrics.com/amazon/en/public/verify/credential/aa8fdd3893f04520bfb62887f7ad2503) | 2 | Amazon Web Services · [Foundational](https://aws.amazon.com/certification/certified-ai-practitioner/) |
 
 ## Competition participation

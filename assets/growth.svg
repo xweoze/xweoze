@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="205" viewBox="0 0 420 205" role="img" aria-labelledby="title desc" lang="en">
-<title id="title">Learning record</title><desc id="desc">Cumulative personal learning points, 2025-12-11 through 2026-12-10. Opening 0, closing 5. Articles 3 points. Credentials 2 points.</desc>
+<title id="title">Learning record</title><desc id="desc">Cumulative personal learning points, 2025-12-12 through 2026-12-11. Opening 0, closing 5. Articles 3 points. Credentials 2 points.</desc>
 <rect x="0.5" y="0.5" width="419" height="204" rx="12" fill="#14171c" stroke="#474744"/>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#f2eae0">
 <text x="20" y="31" font-size="20" font-weight="650">Learning record</text>
@@ -7,8 +7,8 @@
 <text x="20" y="54" font-size="17" fill="#b7b4ad">Articles 3 pts  ·  Credentials 2 pts</text>
 <path d="M44 74 H388 M44 147 H388" stroke="#454341" stroke-dasharray="3 4"/>
 <text x="35" y="79" font-size="17" fill="#b7b4ad" text-anchor="end">5</text><text x="35" y="152" font-size="17" fill="#b7b4ad" text-anchor="end">0</text>
-<path d="M44 147.00 H365.32 V117.80 H374.77 V74.00 H388.00 V74.00 H388 V147 H44 Z" fill="#f1b566" fill-opacity=".09"/>
-<path d="M44 147.00 H365.32 V117.80 H374.77 V74.00 H388.00 V74.00 H388" fill="none" stroke="#f1b566" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M44 147.00 H364.37 V117.80 H373.82 V74.00 H387.05 V74.00 H388 V147 H44 Z" fill="#f1b566" fill-opacity=".09"/>
+<path d="M44 147.00 H364.37 V117.80 H373.82 V74.00 H387.05 V74.00 H388" fill="none" stroke="#f1b566" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="388" cy="74.00" r="3.5" fill="#f1b566"/>
-<text x="44" y="177" font-size="17" fill="#b7b4ad">11 Dec 2025</text><text x="388" y="177" font-size="17" fill="#b7b4ad" text-anchor="end">10 Dec 2026</text>
+<text x="44" y="177" font-size="17" fill="#b7b4ad">12 Dec 2025</text><text x="388" y="177" font-size="17" fill="#b7b4ad" text-anchor="end">11 Dec 2026</text>
 </g></svg>

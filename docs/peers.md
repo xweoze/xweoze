@@ -1,19 +1,19 @@
 # Public contribution comparison
 
-2025-12-18 through 2026-12-17 inclusive · 365 calendar dates.
+2025-12-19 through 2026-12-18 inclusive · 365 calendar dates.
 
-xweoze recorded 68 contributions. The median among the 5 mutual follows was 925.
+xweoze recorded 69 contributions. The median among the 5 mutual follows was 925.
 
 ## Accounts and sources
 
 | Account | Group | Calendar total | GitHub source by year |
 | --- | --- | ---: | --- |
-| [xweoze](https://github.com/xweoze) | Profile owner | 68 | [2025](https://github.com/users/xweoze/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/xweoze/contributions?from=2026-01-01&to=2026-12-31) |
-| [Minny27](https://github.com/Minny27) | Mutual follow | 282 | [2025](https://github.com/users/Minny27/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/Minny27/contributions?from=2026-01-01&to=2026-12-31) |
+| [xweoze](https://github.com/xweoze) | Profile owner | 69 | [2025](https://github.com/users/xweoze/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/xweoze/contributions?from=2026-01-01&to=2026-12-31) |
+| [Minny27](https://github.com/Minny27) | Mutual follow | 281 | [2025](https://github.com/users/Minny27/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/Minny27/contributions?from=2026-01-01&to=2026-12-31) |
 | [jjaewon-Hong](https://github.com/jjaewon-Hong) | Mutual follow | 749 | [2025](https://github.com/users/jjaewon-Hong/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/jjaewon-Hong/contributions?from=2026-01-01&to=2026-12-31) |
 | [moonchanju](https://github.com/moonchanju) | Mutual follow | 925 | [2025](https://github.com/users/moonchanju/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/moonchanju/contributions?from=2026-01-01&to=2026-12-31) |
 | [meoooogus](https://github.com/meoooogus) | Mutual follow | 1,114 | [2025](https://github.com/users/meoooogus/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/meoooogus/contributions?from=2026-01-01&to=2026-12-31) |
-| [dely2p](https://github.com/dely2p) | Mutual follow | 4,149 | [2025](https://github.com/users/dely2p/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/dely2p/contributions?from=2026-01-01&to=2026-12-31) |
+| [dely2p](https://github.com/dely2p) | Mutual follow | 4,130 | [2025](https://github.com/users/dely2p/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/dely2p/contributions?from=2026-01-01&to=2026-12-31) |
 
 ## Reading the comparison
 

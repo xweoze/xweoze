@@ -1,6 +1,6 @@
 # Public contribution comparison
 
-2025-12-25 through 2026-12-24 inclusive · 365 calendar dates.
+2025-12-26 through 2026-12-25 inclusive · 365 calendar dates.
 
 xweoze recorded 69 contributions. The median among the 5 mutual follows was 928.
 
@@ -12,8 +12,8 @@ xweoze recorded 69 contributions. The median among the 5 mutual follows was 928.
 | [Minny27](https://github.com/Minny27) | Mutual follow | 260 | [2025](https://github.com/users/Minny27/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/Minny27/contributions?from=2026-01-01&to=2026-12-31) |
 | [jjaewon-Hong](https://github.com/jjaewon-Hong) | Mutual follow | 751 | [2025](https://github.com/users/jjaewon-Hong/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/jjaewon-Hong/contributions?from=2026-01-01&to=2026-12-31) |
 | [moonchanju](https://github.com/moonchanju) | Mutual follow | 928 | [2025](https://github.com/users/moonchanju/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/moonchanju/contributions?from=2026-01-01&to=2026-12-31) |
-| [meoooogus](https://github.com/meoooogus) | Mutual follow | 1,299 | [2025](https://github.com/users/meoooogus/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/meoooogus/contributions?from=2026-01-01&to=2026-12-31) |
-| [dely2p](https://github.com/dely2p) | Mutual follow | 4,024 | [2025](https://github.com/users/dely2p/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/dely2p/contributions?from=2026-01-01&to=2026-12-31) |
+| [meoooogus](https://github.com/meoooogus) | Mutual follow | 1,298 | [2025](https://github.com/users/meoooogus/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/meoooogus/contributions?from=2026-01-01&to=2026-12-31) |
+| [dely2p](https://github.com/dely2p) | Mutual follow | 4,007 | [2025](https://github.com/users/dely2p/contributions?from=2025-01-01&to=2025-12-31), [2026](https://github.com/users/dely2p/contributions?from=2026-01-01&to=2026-12-31) |
 
 ## Reading the comparison
 

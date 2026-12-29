@@ -1,6 +1,6 @@
 # Learning record
 
-Updated for 2026-12-27. Dates use Asia/Seoul. The activity counts cover 2025-12-28 through 2026-12-27, including both dates.
+Updated for 2026-12-29. Dates use Asia/Seoul. The activity counts cover 2025-12-30 through 2026-12-29, including both dates.
 
 ## How the chart works
 
